@@ -23,6 +23,6 @@ Backend and network model:
 
 Permissions to explain if reviewers ask:
 
-- `CAMERA` and `READ_MEDIA_IMAGES` are used for odometer photo capture
+- `READ_MEDIA_IMAGES` is used for attaching photos to messages
 - `ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION` are used for saving the parking position and navigating back to the vehicle
 - `INTERNET` is required for talking to the configured Car Coop server

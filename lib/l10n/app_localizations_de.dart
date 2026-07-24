@@ -282,16 +282,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tripBackToList => 'Zurück zu Fahrten';
 
   @override
-  String get scanMileage => 'Kilometerstand fotografieren';
-
-  @override
-  String get scanMileageAlignHint => 'Richte den Kilometerstand im Rahmen aus';
-
-  @override
-  String get scanNoMileage =>
-      'Kein Kilometerstand im Foto gefunden. Bitte erneut versuchen.';
-
-  @override
   String get deleteTrip => 'Fahrt löschen';
 
   @override
@@ -443,6 +433,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quickActionsTitle => 'Schnellaktionen';
+
+  @override
+  String get handbookTitle => 'Handbuch';
+
+  @override
+  String handbookLastUpdated(Object date) {
+    return 'Zuletzt aktualisiert am $date';
+  }
+
+  @override
+  String get handbookAttachments => 'Anhänge';
+
+  @override
+  String get handbookNotAvailable =>
+      'Für dieses Auto wurde noch kein Handbuch erstellt.';
 
   @override
   String get findVehicle => 'Fahrzeug finden';

@@ -283,17 +283,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tripBackToList => 'Retour aux trajets';
 
   @override
-  String get scanMileage => 'Scanner le kilométrage';
-
-  @override
-  String get scanMileageAlignHint =>
-      'Alignez le compteur kilométrique dans le cadre';
-
-  @override
-  String get scanNoMileage =>
-      'Aucun kilométrage trouvé dans la photo. Veuillez réessayer.';
-
-  @override
   String get deleteTrip => 'Supprimer le trajet';
 
   @override
@@ -446,6 +435,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quickActionsTitle => 'Actions rapides';
+
+  @override
+  String get handbookTitle => 'Guide';
+
+  @override
+  String handbookLastUpdated(Object date) {
+    return 'Dernière mise à jour : $date';
+  }
+
+  @override
+  String get handbookAttachments => 'Pièces jointes';
+
+  @override
+  String get handbookNotAvailable =>
+      'Aucun guide n\'a encore été créé pour cette voiture.';
 
   @override
   String get findVehicle => 'Trouver le véhicule';

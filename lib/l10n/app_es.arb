@@ -90,9 +90,6 @@
   "tripSaved": "¡Viaje guardado!",
   "tripRecorded": "Viaje registrado",
   "tripBackToList": "Volver a viajes",
-  "scanMileage": "Escanear kilometraje",
-  "scanMileageAlignHint": "Alinea el cuentakilómetros dentro del marco",
-  "scanNoMileage": "No se encontró kilometraje en la foto. Inténtalo de nuevo.",
   "deleteTrip": "Eliminar viaje",
   "deleteTripConfirm": "¿Eliminar este viaje?",
   "expensesTitle": "Gastos",
@@ -143,6 +140,15 @@
   "locationPermissionRequired": "Se requiere permiso de ubicación",
   "couldNotOpenNav": "No se pudo abrir la aplicación de navegación",
   "quickActionsTitle": "Acciones rápidas",
+  "handbookTitle": "Manual",
+  "handbookLastUpdated": "Última actualización: {date}",
+  "@handbookLastUpdated": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "handbookAttachments": "Adjuntos",
+  "handbookNotAvailable": "Aún no se ha creado ningún manual para este coche.",
   "findVehicle": "Encontrar vehículo",
   "startTrip": "Iniciar viaje",
   "addExpense": "Añadir gasto",

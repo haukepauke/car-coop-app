@@ -281,16 +281,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripBackToList => 'Back to Trips';
 
   @override
-  String get scanMileage => 'Scan mileage from photo';
-
-  @override
-  String get scanMileageAlignHint => 'Align the odometer inside the frame';
-
-  @override
-  String get scanNoMileage =>
-      'No mileage value found in photo. Please try again.';
-
-  @override
   String get deleteTrip => 'Delete Trip';
 
   @override
@@ -443,6 +433,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quickActionsTitle => 'Quick Actions';
+
+  @override
+  String get handbookTitle => 'Handbook';
+
+  @override
+  String handbookLastUpdated(Object date) {
+    return 'Last updated $date';
+  }
+
+  @override
+  String get handbookAttachments => 'Attachments';
+
+  @override
+  String get handbookNotAvailable =>
+      'No handbook has been created for this car yet.';
 
   @override
   String get findVehicle => 'Find vehicle';

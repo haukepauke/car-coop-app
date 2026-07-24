@@ -90,9 +90,6 @@
   "tripSaved": "Przejazd zapisany!",
   "tripRecorded": "Przejazd zapisany",
   "tripBackToList": "Powrót do przejazdów",
-  "scanMileage": "Skanuj przebieg ze zdjęcia",
-  "scanMileageAlignHint": "Ustaw licznik w ramce",
-  "scanNoMileage": "Nie znaleziono przebiegu na zdjęciu. Spróbuj ponownie.",
   "deleteTrip": "Usuń przejazd",
   "deleteTripConfirm": "Usunąć ten przejazd?",
   "expensesTitle": "Wydatki",
@@ -143,6 +140,15 @@
   "locationPermissionRequired": "Wymagane pozwolenie na lokalizację",
   "couldNotOpenNav": "Nie można otworzyć aplikacji nawigacyjnej",
   "quickActionsTitle": "Szybkie akcje",
+  "handbookTitle": "Podręcznik",
+  "handbookLastUpdated": "Ostatnia aktualizacja: {date}",
+  "@handbookLastUpdated": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "handbookAttachments": "Załączniki",
+  "handbookNotAvailable": "Dla tego samochodu nie utworzono jeszcze podręcznika.",
   "findVehicle": "Znajdź pojazd",
   "startTrip": "Rozpocznij przejazd",
   "addExpense": "Dodaj wydatek",

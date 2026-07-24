@@ -646,24 +646,6 @@ abstract class AppLocalizations {
   /// **'Back to Trips'**
   String get tripBackToList;
 
-  /// No description provided for @scanMileage.
-  ///
-  /// In en, this message translates to:
-  /// **'Scan mileage from photo'**
-  String get scanMileage;
-
-  /// No description provided for @scanMileageAlignHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Align the odometer inside the frame'**
-  String get scanMileageAlignHint;
-
-  /// No description provided for @scanNoMileage.
-  ///
-  /// In en, this message translates to:
-  /// **'No mileage value found in photo. Please try again.'**
-  String get scanNoMileage;
-
   /// No description provided for @deleteTrip.
   ///
   /// In en, this message translates to:
@@ -963,6 +945,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quick Actions'**
   String get quickActionsTitle;
+
+  /// No description provided for @handbookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Handbook'**
+  String get handbookTitle;
+
+  /// No description provided for @handbookLastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated {date}'**
+  String handbookLastUpdated(Object date);
+
+  /// No description provided for @handbookAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get handbookAttachments;
+
+  /// No description provided for @handbookNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No handbook has been created for this car yet.'**
+  String get handbookNotAvailable;
 
   /// No description provided for @findVehicle.
   ///

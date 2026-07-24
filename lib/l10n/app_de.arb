@@ -90,9 +90,6 @@
   "tripSaved": "Fahrt gespeichert!",
   "tripRecorded": "Fahrt aufgezeichnet",
   "tripBackToList": "Zurück zu Fahrten",
-  "scanMileage": "Kilometerstand fotografieren",
-  "scanMileageAlignHint": "Richte den Kilometerstand im Rahmen aus",
-  "scanNoMileage": "Kein Kilometerstand im Foto gefunden. Bitte erneut versuchen.",
   "deleteTrip": "Fahrt löschen",
   "deleteTripConfirm": "Diese Fahrt löschen?",
   "expensesTitle": "Ausgaben",
@@ -143,6 +140,15 @@
   "locationPermissionRequired": "Standortberechtigung erforderlich",
   "couldNotOpenNav": "Navigations-App konnte nicht geöffnet werden",
   "quickActionsTitle": "Schnellaktionen",
+  "handbookTitle": "Handbuch",
+  "handbookLastUpdated": "Zuletzt aktualisiert am {date}",
+  "@handbookLastUpdated": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "handbookAttachments": "Anhänge",
+  "handbookNotAvailable": "Für dieses Auto wurde noch kein Handbuch erstellt.",
   "findVehicle": "Fahrzeug finden",
   "startTrip": "Fahrt starten",
   "addExpense": "Ausgabe hinzufügen",

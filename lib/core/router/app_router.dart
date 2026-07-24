@@ -21,6 +21,7 @@ import '../../presentation/screens/messages/message_compose_screen.dart';
 import '../../presentation/screens/parking/parking_screen.dart';
 import '../../presentation/screens/settings/settings_screen.dart';
 import '../../presentation/screens/cars/car_selection_screen.dart';
+import '../../presentation/screens/cars/car_handbook_screen.dart';
 import '../../presentation/screens/cars/quick_actions_screen.dart';
 import '../../providers/car_provider.dart';
 import '../../providers/auth_provider.dart';
@@ -50,7 +51,8 @@ GoRouter appRouter(AppRouterRef ref) {
 
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
-    initialLocation: ref.read(quickActionsEnabledProvider) ? '/quick-actions' : '/trips',
+    initialLocation:
+        ref.read(quickActionsEnabledProvider) ? '/quick-actions' : '/trips',
     refreshListenable: notifier,
     redirect: (context, state) {
       final apiUrl = ref.read(apiUrlProvider);
@@ -100,6 +102,10 @@ GoRouter appRouter(AppRouterRef ref) {
       GoRoute(
         path: '/quick-actions',
         builder: (context, state) => const QuickActionsScreen(),
+      ),
+      GoRoute(
+        path: '/handbook',
+        builder: (context, state) => const CarHandbookScreen(),
       ),
       ShellRoute(
         navigatorKey: _shellNavigatorKey,

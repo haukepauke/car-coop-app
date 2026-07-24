@@ -282,16 +282,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tripBackToList => 'Powrót do przejazdów';
 
   @override
-  String get scanMileage => 'Skanuj przebieg ze zdjęcia';
-
-  @override
-  String get scanMileageAlignHint => 'Ustaw licznik w ramce';
-
-  @override
-  String get scanNoMileage =>
-      'Nie znaleziono przebiegu na zdjęciu. Spróbuj ponownie.';
-
-  @override
   String get deleteTrip => 'Usuń przejazd';
 
   @override
@@ -443,6 +433,21 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get quickActionsTitle => 'Szybkie akcje';
+
+  @override
+  String get handbookTitle => 'Podręcznik';
+
+  @override
+  String handbookLastUpdated(Object date) {
+    return 'Ostatnia aktualizacja: $date';
+  }
+
+  @override
+  String get handbookAttachments => 'Załączniki';
+
+  @override
+  String get handbookNotAvailable =>
+      'Dla tego samochodu nie utworzono jeszcze podręcznika.';
 
   @override
   String get findVehicle => 'Znajdź pojazd';

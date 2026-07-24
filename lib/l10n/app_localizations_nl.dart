@@ -280,17 +280,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get tripBackToList => 'Terug naar ritten';
 
   @override
-  String get scanMileage => 'Kilometerstand fotograferen';
-
-  @override
-  String get scanMileageAlignHint =>
-      'Lijn de kilometerteller uit binnen het kader';
-
-  @override
-  String get scanNoMileage =>
-      'Geen kilometerstand gevonden in foto. Probeer opnieuw.';
-
-  @override
   String get deleteTrip => 'Rit verwijderen';
 
   @override
@@ -442,6 +431,21 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get quickActionsTitle => 'Snelle acties';
+
+  @override
+  String get handbookTitle => 'Handboek';
+
+  @override
+  String handbookLastUpdated(Object date) {
+    return 'Laatst bijgewerkt: $date';
+  }
+
+  @override
+  String get handbookAttachments => 'Bijlagen';
+
+  @override
+  String get handbookNotAvailable =>
+      'Er is nog geen handboek voor deze auto gemaakt.';
 
   @override
   String get findVehicle => 'Voertuig vinden';

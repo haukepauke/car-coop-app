@@ -40,7 +40,6 @@ This project is licensed under the GNU General Public License v3.0.
 The Android app is prepared for F-Droid publication:
 
 - only FOSS runtime dependencies are used in the Android app build
-- odometer OCR uses Tesseract with bundled language data
 - the app connects to a user-configurable Car Coop server
 - Android store metadata is included in `fastlane/metadata/android/`
 

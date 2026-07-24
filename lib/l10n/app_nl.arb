@@ -90,9 +90,6 @@
   "tripSaved": "Rit opgeslagen!",
   "tripRecorded": "Rit opgeslagen",
   "tripBackToList": "Terug naar ritten",
-  "scanMileage": "Kilometerstand fotograferen",
-  "scanMileageAlignHint": "Lijn de kilometerteller uit binnen het kader",
-  "scanNoMileage": "Geen kilometerstand gevonden in foto. Probeer opnieuw.",
   "deleteTrip": "Rit verwijderen",
   "deleteTripConfirm": "Deze rit verwijderen?",
   "expensesTitle": "Uitgaven",
@@ -143,6 +140,15 @@
   "locationPermissionRequired": "Locatietoestemming vereist",
   "couldNotOpenNav": "Navigatie-app kon niet worden geopend",
   "quickActionsTitle": "Snelle acties",
+  "handbookTitle": "Handboek",
+  "handbookLastUpdated": "Laatst bijgewerkt: {date}",
+  "@handbookLastUpdated": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "handbookAttachments": "Bijlagen",
+  "handbookNotAvailable": "Er is nog geen handboek voor deze auto gemaakt.",
   "findVehicle": "Voertuig vinden",
   "startTrip": "Rit starten",
   "addExpense": "Uitgave toevoegen",

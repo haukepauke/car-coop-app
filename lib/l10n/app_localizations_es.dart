@@ -283,17 +283,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tripBackToList => 'Volver a viajes';
 
   @override
-  String get scanMileage => 'Escanear kilometraje';
-
-  @override
-  String get scanMileageAlignHint =>
-      'Alinea el cuentakilómetros dentro del marco';
-
-  @override
-  String get scanNoMileage =>
-      'No se encontró kilometraje en la foto. Inténtalo de nuevo.';
-
-  @override
   String get deleteTrip => 'Eliminar viaje';
 
   @override
@@ -446,6 +435,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get quickActionsTitle => 'Acciones rápidas';
+
+  @override
+  String get handbookTitle => 'Manual';
+
+  @override
+  String handbookLastUpdated(Object date) {
+    return 'Última actualización: $date';
+  }
+
+  @override
+  String get handbookAttachments => 'Adjuntos';
+
+  @override
+  String get handbookNotAvailable =>
+      'Aún no se ha creado ningún manual para este coche.';
 
   @override
   String get findVehicle => 'Encontrar vehículo';

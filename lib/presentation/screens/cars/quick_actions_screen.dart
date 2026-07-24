@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../../providers/car_handbook_provider.dart';
 import '../../../providers/car_provider.dart';
 import '../../../providers/settings_provider.dart';
 import '../trips/trip_form_screen.dart';
@@ -41,6 +42,14 @@ class _QuickActionsScreenState extends ConsumerState<QuickActionsScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final car = ref.watch(selectedCarProvider);
+    final carId = ref.watch(selectedCarIdProvider);
+    final handbookAsync = carId == null
+        ? const AsyncValue.data(null)
+        : ref.watch(carHandbookProvider(carId));
+    final hasHandbook = handbookAsync.maybeWhen(
+      data: (handbook) => handbook != null,
+      orElse: () => false,
+    );
     final accent = _carAccentColor(context, car?.color);
     final apiUrl = ref.watch(apiUrlProvider) ?? '';
 
@@ -48,9 +57,68 @@ class _QuickActionsScreenState extends ConsumerState<QuickActionsScreen> {
       appBar: AppBar(
         title: Text(l10n.quickActionsTitle),
         actions: [
-          IconButton(
+          PopupMenuButton<String>(
             icon: const Icon(Icons.menu_rounded),
-            onPressed: () => context.go('/bookings'),
+            onSelected: (value) => context.go(value),
+            itemBuilder: (context) => [
+              if (hasHandbook)
+                PopupMenuItem(
+                  value: '/handbook',
+                  child: ListTile(
+                    leading: const Icon(Icons.menu_book_outlined),
+                    title: Text(l10n.handbookTitle),
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                ),
+              PopupMenuItem(
+                value: '/trips',
+                child: ListTile(
+                  leading: const Icon(Icons.route_outlined),
+                  title: Text(l10n.navTrips),
+                  contentPadding: EdgeInsets.zero,
+                ),
+              ),
+              PopupMenuItem(
+                value: '/expenses',
+                child: ListTile(
+                  leading: const Icon(Icons.receipt_long_outlined),
+                  title: Text(l10n.navExpenses),
+                  contentPadding: EdgeInsets.zero,
+                ),
+              ),
+              PopupMenuItem(
+                value: '/parking',
+                child: ListTile(
+                  leading: const Icon(Icons.local_parking_outlined),
+                  title: Text(l10n.navParking),
+                  contentPadding: EdgeInsets.zero,
+                ),
+              ),
+              PopupMenuItem(
+                value: '/messages',
+                child: ListTile(
+                  leading: const Icon(Icons.forum_outlined),
+                  title: Text(l10n.navMessages),
+                  contentPadding: EdgeInsets.zero,
+                ),
+              ),
+              PopupMenuItem(
+                value: '/payments',
+                child: ListTile(
+                  leading: const Icon(Icons.payments_outlined),
+                  title: Text(l10n.navPayments),
+                  contentPadding: EdgeInsets.zero,
+                ),
+              ),
+              PopupMenuItem(
+                value: '/bookings',
+                child: ListTile(
+                  leading: const Icon(Icons.calendar_month_outlined),
+                  title: Text(l10n.navBookings),
+                  contentPadding: EdgeInsets.zero,
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -69,6 +137,7 @@ class _QuickActionsScreenState extends ConsumerState<QuickActionsScreen> {
                   accent,
                   apiUrl,
                   car?.profilePicturePath,
+                  hasHandbook,
                 ),
         ),
       ),
@@ -84,6 +153,7 @@ class _QuickActionsScreenState extends ConsumerState<QuickActionsScreen> {
     Color accent,
     String apiUrl,
     String? picturePath,
+    bool hasHandbook,
   ) {
     final scheme = Theme.of(context).colorScheme;
 
@@ -145,18 +215,18 @@ class _QuickActionsScreenState extends ConsumerState<QuickActionsScreen> {
               Text(
                 carName ?? l10n.quickActionsTitle,
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w800,
-                ),
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                    ),
               ),
               if (licensePlate != null) ...[
                 const SizedBox(height: 4),
                 Text(
                   licensePlate,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: Colors.white.withAlpha(215),
-                    letterSpacing: 0.5,
-                  ),
+                        color: Colors.white.withAlpha(215),
+                        letterSpacing: 0.5,
+                      ),
                 ),
               ],
               const SizedBox(height: 14),
@@ -207,6 +277,13 @@ class _QuickActionsScreenState extends ConsumerState<QuickActionsScreen> {
               accent: accent,
               onPressed: () => context.go('/parking'),
             ),
+            if (hasHandbook)
+              _QuickActionCard(
+                label: l10n.handbookTitle,
+                icon: Icons.menu_book_outlined,
+                accent: accent,
+                onPressed: () => context.go('/handbook'),
+              ),
             _QuickActionCard(
               label: l10n.finishTrip,
               icon: Icons.check_circle_outline,
@@ -333,8 +410,8 @@ class _QuickActionCard extends StatelessWidget {
               Text(
                 label,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+                      fontWeight: FontWeight.w700,
+                    ),
               ),
               const SizedBox(height: 4),
               Icon(Icons.arrow_forward_rounded, color: scheme.onSurfaceVariant),
