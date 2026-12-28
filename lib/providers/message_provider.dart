@@ -8,6 +8,6 @@ import '../data/models/message.dart';
 part 'message_provider.g.dart';
 
 @riverpod
-Future<ApiCollection<Message>> messages(MessagesRef ref, int carId) async {
+Future<ApiCollection<Message>> messages(Ref ref, int carId) async {
   return ref.watch(messageApiProvider).getMessages(carIri: toIri('cars', carId));
 }

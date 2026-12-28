@@ -95,7 +95,7 @@ class CarHandbookScreen extends ConsumerWidget {
                 MarkdownBody(
                   data: handbook.content,
                   selectable: true,
-                  onTapLink: (_, href, __) => _openLink(href),
+                  onTapLink: (_, href, _) => _openLink(href),
                   styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
                     p: theme.textTheme.bodyLarge,
                     h1: theme.textTheme.headlineSmall,
@@ -189,7 +189,7 @@ class _AttachmentGrid extends ConsumerWidget {
                 loading: () => const Center(
                   child: CircularProgressIndicator(strokeWidth: 2),
                 ),
-                error: (_, __) => const ColoredBox(
+                error: (_, _) => const ColoredBox(
                   color: Colors.black12,
                   child: Icon(Icons.broken_image_outlined),
                 ),
@@ -237,7 +237,7 @@ class _AttachmentViewer extends ConsumerWidget {
               loading: () => const Center(
                 child: CircularProgressIndicator(color: Colors.white),
               ),
-              error: (_, __) => const Icon(
+              error: (_, _) => const Icon(
                 Icons.broken_image_outlined,
                 color: Colors.white,
                 size: 48,

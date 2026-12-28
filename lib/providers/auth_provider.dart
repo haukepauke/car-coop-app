@@ -112,5 +112,5 @@ class AuthNotifier extends AsyncNotifier<User?> {
 final authProvider = AsyncNotifierProvider<AuthNotifier, User?>(AuthNotifier.new);
 
 final currentUserProvider = Provider<User?>((ref) {
-  return ref.watch(authProvider).valueOrNull;
+  return ref.watch(authProvider).value;
 });

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart' show StateProvider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../core/constants/app_constants.dart';
@@ -11,9 +12,12 @@ import 'settings_provider.dart';
 part 'car_provider.g.dart';
 
 @riverpod
-Future<ApiCollection<Car>> cars(CarsRef ref) async {
+Future<ApiCollection<Car>> cars(Ref ref) async {
   // Ensure auth is fully settled before fetching cars to avoid race conditions
-  await ref.watch(authProvider.future);
+  final user = await ref.watch(authProvider.future);
+  if (user == null || !ref.mounted) {
+    return const ApiCollection<Car>(members: [], totalItems: 0);
+  }
   return ref.watch(carApiProvider).getCars();
 }
 

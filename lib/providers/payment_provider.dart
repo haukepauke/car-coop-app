@@ -8,6 +8,6 @@ import '../data/models/payment.dart';
 part 'payment_provider.g.dart';
 
 @riverpod
-Future<ApiCollection<Payment>> payments(PaymentsRef ref, int carId) async {
+Future<ApiCollection<Payment>> payments(Ref ref, int carId) async {
   return ref.watch(paymentApiProvider).getPayments(carIri: toIri('cars', carId));
 }

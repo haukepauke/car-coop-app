@@ -21,7 +21,7 @@ class UserRefConverter implements JsonConverter<UserRef?, Object?> {
   Object? toJson(UserRef? user) => user?.iri ?? user?.toJson();
 }
 
-/// Converts a JSON list of IRI strings or user objects to List<UserRef>.
+/// Converts a JSON list of IRI strings or user objects to `List<UserRef>`.
 class UserRefListConverter implements JsonConverter<List<UserRef>, List<dynamic>> {
   const UserRefListConverter();
 

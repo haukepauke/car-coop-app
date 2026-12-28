@@ -7,7 +7,7 @@ import '../models/auth_tokens.dart';
 part 'auth_api.g.dart';
 
 @riverpod
-AuthApi authApi(AuthApiRef ref) => AuthApi(ref.watch(dioProvider));
+AuthApi authApi(Ref ref) => AuthApi(ref.watch(dioProvider));
 
 class AuthApi {
   AuthApi(this._dio);

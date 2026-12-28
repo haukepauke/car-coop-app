@@ -7,7 +7,7 @@ import 'api_client.dart';
 part 'user_api.g.dart';
 
 @riverpod
-UserApi userApi(UserApiRef ref) => UserApi(ref.watch(dioProvider));
+UserApi userApi(Ref ref) => UserApi(ref.watch(dioProvider));
 
 class UserApi {
   UserApi(this._dio);

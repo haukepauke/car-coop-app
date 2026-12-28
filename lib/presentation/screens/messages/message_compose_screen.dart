@@ -114,7 +114,7 @@ class _MessageComposeScreenState extends ConsumerState<MessageComposeScreen> {
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: _photos.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: 8),
+                  separatorBuilder: (_, _) => const SizedBox(width: 8),
                   itemBuilder: (context, index) => Stack(
                     children: [
                       ClipRRect(

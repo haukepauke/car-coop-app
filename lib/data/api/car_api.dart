@@ -8,7 +8,7 @@ import 'api_client.dart';
 part 'car_api.g.dart';
 
 @riverpod
-CarApi carApi(CarApiRef ref) => CarApi(ref.watch(dioProvider));
+CarApi carApi(Ref ref) => CarApi(ref.watch(dioProvider));
 
 class CarApi {
   CarApi(this._dio);

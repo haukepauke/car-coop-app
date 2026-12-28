@@ -181,12 +181,14 @@ class RefreshTokenInterceptor extends Interceptor {
 // Providers
 // ---------------------------------------------------------------------------
 @riverpod
-FlutterSecureStorage secureStorage(SecureStorageRef ref) {
-  return const FlutterSecureStorage();
+FlutterSecureStorage secureStorage(Ref ref) {
+  return const FlutterSecureStorage(
+    aOptions: AndroidOptions(migrateWithBackup: true),
+  );
 }
 
 @riverpod
-Dio dio(DioRef ref) {
+Dio dio(Ref ref) {
   final apiUrl = ref.watch(apiUrlProvider) ?? '';
   final storage = ref.watch(secureStorageProvider);
 

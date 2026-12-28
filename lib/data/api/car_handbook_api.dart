@@ -10,7 +10,7 @@ import 'api_client.dart';
 part 'car_handbook_api.g.dart';
 
 @riverpod
-CarHandbookApi carHandbookApi(CarHandbookApiRef ref) =>
+CarHandbookApi carHandbookApi(Ref ref) =>
     CarHandbookApi(ref.watch(dioProvider));
 
 class CarHandbookApi {

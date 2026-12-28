@@ -8,7 +8,7 @@ import 'api_client.dart';
 part 'payment_api.g.dart';
 
 @riverpod
-PaymentApi paymentApi(PaymentApiRef ref) => PaymentApi(ref.watch(dioProvider));
+PaymentApi paymentApi(Ref ref) => PaymentApi(ref.watch(dioProvider));
 
 class PaymentApi {
   PaymentApi(this._dio);

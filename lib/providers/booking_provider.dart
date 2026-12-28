@@ -8,6 +8,6 @@ import '../data/models/booking.dart';
 part 'booking_provider.g.dart';
 
 @riverpod
-Future<ApiCollection<Booking>> bookings(BookingsRef ref, int carId) async {
+Future<ApiCollection<Booking>> bookings(Ref ref, int carId) async {
   return ref.watch(bookingApiProvider).getBookings(carIri: toIri('cars', carId));
 }

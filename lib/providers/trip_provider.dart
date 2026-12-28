@@ -9,7 +9,7 @@ import 'auth_provider.dart';
 part 'trip_provider.g.dart';
 
 @riverpod
-Future<ApiCollection<Trip>> trips(TripsRef ref, int carId) async {
+Future<ApiCollection<Trip>> trips(Ref ref, int carId) async {
   // Ensure we are fully authenticated before attempting to fetch trips
   await ref.watch(authProvider.future);
   return ref.watch(tripApiProvider).getTrips(carIri: toIri('cars', carId));

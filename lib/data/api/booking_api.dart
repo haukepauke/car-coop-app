@@ -8,7 +8,7 @@ import 'api_client.dart';
 part 'booking_api.g.dart';
 
 @riverpod
-BookingApi bookingApi(BookingApiRef ref) => BookingApi(ref.watch(dioProvider));
+BookingApi bookingApi(Ref ref) => BookingApi(ref.watch(dioProvider));
 
 class BookingApi {
   BookingApi(this._dio);

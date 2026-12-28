@@ -190,7 +190,7 @@ class _QuickActionsScreenState extends ConsumerState<QuickActionsScreen> {
                           width: 48,
                           height: 48,
                           fit: BoxFit.cover,
-                          placeholder: (_, __) => const Center(
+                          placeholder: (_, _) => const Center(
                             child: SizedBox(
                               width: 18,
                               height: 18,
@@ -200,7 +200,7 @@ class _QuickActionsScreenState extends ConsumerState<QuickActionsScreen> {
                               ),
                             ),
                           ),
-                          errorWidget: (_, __, ___) => const Icon(
+                          errorWidget: (_, _, _) => const Icon(
                             Icons.directions_car_filled_outlined,
                             color: Colors.white,
                           ),

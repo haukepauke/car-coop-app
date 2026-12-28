@@ -38,15 +38,15 @@ class _RouterNotifier extends ChangeNotifier {
 }
 
 @Riverpod(keepAlive: true)
-GoRouter appRouter(AppRouterRef ref) {
+GoRouter appRouter(Ref ref) {
   final notifier = _RouterNotifier();
 
   // Listen (don't watch) so the provider body never re-runs and the GoRouter
   // is never recreated. Changes instead trigger refreshListenable → redirect.
-  ref.listen(authProvider, (_, __) => notifier.notify());
-  ref.listen(hasSelectedCarProvider, (_, __) => notifier.notify());
-  ref.listen(apiUrlProvider, (_, __) => notifier.notify());
-  ref.listen(quickActionsEnabledProvider, (_, __) => notifier.notify());
+  ref.listen(authProvider, (_, _) => notifier.notify());
+  ref.listen(hasSelectedCarProvider, (_, _) => notifier.notify());
+  ref.listen(apiUrlProvider, (_, _) => notifier.notify());
+  ref.listen(quickActionsEnabledProvider, (_, _) => notifier.notify());
   ref.onDispose(notifier.dispose);
 
   return GoRouter(

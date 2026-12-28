@@ -8,7 +8,7 @@ import 'api_client.dart';
 part 'parking_api.g.dart';
 
 @riverpod
-ParkingApi parkingApi(ParkingApiRef ref) => ParkingApi(ref.watch(dioProvider));
+ParkingApi parkingApi(Ref ref) => ParkingApi(ref.watch(dioProvider));
 
 class ParkingApi {
   ParkingApi(this._dio);

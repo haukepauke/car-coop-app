@@ -8,7 +8,7 @@ import 'api_client.dart';
 part 'expense_api.g.dart';
 
 @riverpod
-ExpenseApi expenseApi(ExpenseApiRef ref) => ExpenseApi(ref.watch(dioProvider));
+ExpenseApi expenseApi(Ref ref) => ExpenseApi(ref.watch(dioProvider));
 
 class ExpenseApi {
   ExpenseApi(this._dio);

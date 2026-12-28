@@ -8,7 +8,7 @@ import 'api_client.dart';
 part 'message_api.g.dart';
 
 @riverpod
-MessageApi messageApi(MessageApiRef ref) => MessageApi(ref.watch(dioProvider));
+MessageApi messageApi(Ref ref) => MessageApi(ref.watch(dioProvider));
 
 class MessageApi {
   MessageApi(this._dio);

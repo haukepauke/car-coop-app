@@ -9,7 +9,7 @@ import 'auth_provider.dart';
 part 'expense_provider.g.dart';
 
 @riverpod
-Future<ApiCollection<Expense>> expenses(ExpensesRef ref, int carId) async {
+Future<ApiCollection<Expense>> expenses(Ref ref, int carId) async {
   // Ensure auth is fully settled before fetching expenses
   await ref.watch(authProvider.future);
   return ref.watch(expenseApiProvider).getExpenses(carIri: toIri('cars', carId));

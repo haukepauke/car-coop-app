@@ -225,7 +225,7 @@ class _MessageCard extends StatelessWidget {
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: m.photos.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: 8),
+                  separatorBuilder: (_, _) => const SizedBox(width: 8),
                   itemBuilder: (context, i) {
                     final photoPath = m.photos[i];
                     final imageUrl = '$apiUrl/uploads/messages/$photoPath';
@@ -242,9 +242,9 @@ class _MessageCard extends StatelessWidget {
                             width: 80,
                             height: 80,
                             fit: BoxFit.cover,
-                            placeholder: (_, __) =>
+                            placeholder: (_, _) =>
                                 const Center(child: CircularProgressIndicator(strokeWidth: 2)),
-                            errorWidget: (_, __, ___) => const ColoredBox(
+                            errorWidget: (_, _, _) => const ColoredBox(
                               color: Colors.black12,
                               child: SizedBox(
                                 width: 80,
@@ -293,9 +293,9 @@ class _MessagePhotoViewer extends StatelessWidget {
             child: CachedNetworkImage(
               imageUrl: imageUrl,
               fit: BoxFit.contain,
-              placeholder: (_, __) =>
+              placeholder: (_, _) =>
                   const Center(child: CircularProgressIndicator(color: Colors.white)),
-              errorWidget: (_, __, ___) =>
+              errorWidget: (_, _, _) =>
                   const Icon(Icons.broken_image_outlined, color: Colors.white, size: 48),
             ),
           ),

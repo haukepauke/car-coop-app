@@ -8,7 +8,7 @@ import 'api_client.dart';
 part 'trip_api.g.dart';
 
 @riverpod
-TripApi tripApi(TripApiRef ref) => TripApi(ref.watch(dioProvider));
+TripApi tripApi(Ref ref) => TripApi(ref.watch(dioProvider));
 
 class TripApi {
   TripApi(this._dio);

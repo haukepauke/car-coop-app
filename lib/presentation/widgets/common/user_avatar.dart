@@ -33,7 +33,7 @@ class UserAvatar extends StatelessWidget {
             width: radius * 2,
             height: radius * 2,
             fit: BoxFit.cover,
-            errorWidget: (_, __, ___) => _initials(context, color),
+            errorWidget: (_, _, _) => _initials(context, color),
           ),
         ),
       );

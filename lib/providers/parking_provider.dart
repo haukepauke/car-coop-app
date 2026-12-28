@@ -9,7 +9,7 @@ part 'parking_provider.g.dart';
 
 @riverpod
 Future<ApiCollection<ParkingLocation>> parkingLocations(
-  ParkingLocationsRef ref,
+  Ref ref,
   int carId,
 ) async {
   return ref

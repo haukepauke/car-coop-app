@@ -87,7 +87,7 @@ class CarSelectionScreen extends ConsumerWidget {
           return ListView.separated(
             padding: const EdgeInsets.symmetric(vertical: 8),
             itemCount: cars.length,
-            separatorBuilder: (_, __) => const Divider(height: 1),
+            separatorBuilder: (_, _) => const Divider(height: 1),
             itemBuilder: (context, index) => _CarTile(car: cars[index]),
           );
         },
@@ -126,8 +126,8 @@ class _CarTile extends ConsumerWidget {
                 width: 56,
                 height: 56,
                 fit: BoxFit.cover,
-                placeholder: (_, __) => const CircularProgressIndicator(strokeWidth: 2),
-                errorWidget: (_, __, ___) =>
+                placeholder: (_, _) => const CircularProgressIndicator(strokeWidth: 2),
+                errorWidget: (_, _, _) =>
                     Icon(Icons.directions_car, color: _carColor(context), size: 28),
               ),
             ),
