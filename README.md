@@ -23,7 +23,7 @@ The mobile companion app for **Car Coop**, a self-hosted platform designed for s
 
 ### Prerequisites
 
-*   Flutter SDK `3.41.6` (see [`.flutter-version`](/home/hauke/workspace/car-coop-app/.flutter-version))
+*   Flutter SDK `3.41.6` (see [`.flutter-version`](.flutter-version))
 *   JDK 17 or newer with `javac` available
 *   A running [Car Coop Server](https://github.com/haukepauke/car-coop) instance.
 
@@ -37,7 +37,7 @@ This project is licensed under the GNU General Public License v3.0.
 
 ## F-Droid
 
-The Android app is prepared for F-Droid publication:
+Get [Car Coop on F-Droid](https://f-droid.org/packages/net.carcoop.app/). See the [release notes for maintainers](fdroid/SUBMISSION_NOTES.md) for the build recipe and version codes.
 
 - only FOSS runtime dependencies are used in the Android app build
 - the app connects to a user-configurable Car Coop server
@@ -52,7 +52,7 @@ The Android app is prepared for F-Droid publication:
     ```
 3.  Generate code (for Riverpod and JSON serialization):
     ```bash
-    dart run build_runner build --delete-conflicting-outputs
+    dart run build_runner build
     ```
 4.  Generate `android/local.properties` if you want to build with the Gradle wrapper directly:
     ```bash
@@ -64,8 +64,7 @@ The Android app is prepared for F-Droid publication:
     ```bash
     flutter run
     ```
-6.  Build the unsigned Android release artifact:
+6.  Build the unsigned Android release APKs for each architecture:
     ```bash
-    cd android
-    ./gradlew assembleRelease
+    flutter build apk --release --split-per-abi
     ```
