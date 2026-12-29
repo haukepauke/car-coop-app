@@ -1,8 +1,4 @@
-import 'dart:math' as math;
-
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
@@ -19,34 +15,6 @@ import '../../widgets/common/async_value_widget.dart';
 import '../../widgets/common/app_message_dialog.dart';
 import '../../widgets/common/page_header.dart';
 
-class _ParkingTileCacheManager extends CacheManager {
-  _ParkingTileCacheManager._()
-    : super(
-        Config(
-          'parking-osm-tiles',
-          stalePeriod: const Duration(days: 14),
-          maxNrOfCacheObjects: 300,
-        ),
-      );
-
-  static final instance = _ParkingTileCacheManager._();
-}
-
-class _CachedTileProvider extends TileProvider {
-  _CachedTileProvider() : super(headers: {'User-Agent': 'com.carcoop.app'});
-
-  @override
-  ImageProvider getImage(TileCoordinates coordinates, TileLayer options) {
-    final url = getTileUrl(coordinates, options);
-    return CachedNetworkImageProvider(
-      url,
-      headers: headers,
-      cacheManager: _ParkingTileCacheManager.instance,
-      cacheKey: url,
-    );
-  }
-}
-
 class ParkingScreen extends ConsumerStatefulWidget {
   const ParkingScreen({super.key});
 
@@ -58,42 +26,6 @@ class _ParkingScreenState extends ConsumerState<ParkingScreen> {
   final _mapController = MapController();
   final _locationService = DeviceLocationService();
   bool _saving = false;
-  String? _lastPrefetchedKey;
-
-  Future<void> _prefetchTilesAround(LatLng center, {int zoom = 15}) async {
-    final key =
-        '${center.latitude.toStringAsFixed(5)},'
-        '${center.longitude.toStringAsFixed(5)}@$zoom';
-    if (_lastPrefetchedKey == key) return;
-    _lastPrefetchedKey = key;
-
-    final tile = _latLngToTile(center, zoom);
-    final futures = <Future<void>>[];
-    for (var dx = -1; dx <= 1; dx++) {
-      for (var dy = -1; dy <= 1; dy++) {
-        final x = tile.x + dx;
-        final y = tile.y + dy;
-        final url = 'https://tile.openstreetmap.org/$zoom/$x/$y.png';
-        futures.add(
-          _ParkingTileCacheManager.instance
-              .downloadFile(url, key: url)
-              .then((_) {})
-              .catchError((_) {}),
-        );
-      }
-    }
-
-    await Future.wait(futures);
-  }
-
-  math.Point<int> _latLngToTile(LatLng latLng, int zoom) {
-    final scale = 1 << zoom;
-    final x = ((latLng.longitude + 180.0) / 360.0 * scale).floor();
-    final latRad = latLng.latitude * math.pi / 180.0;
-    final y = ((1 - math.log(math.tan(latRad) + 1 / math.cos(latRad)) / math.pi) / 2 * scale)
-        .floor();
-    return math.Point<int>(x, y);
-  }
 
   Future<void> _navigateTo(double lat, double lng) async {
     final l10n = AppLocalizations.of(context)!;
@@ -142,7 +74,6 @@ class _ParkingScreenState extends ConsumerState<ParkingScreen> {
 
       final currentLatLng = LatLng(position.latitude, position.longitude);
       _mapController.move(currentLatLng, 15);
-      _prefetchTilesAround(currentLatLng);
 
       if (mounted) {
         await showAppMessageDialog(
@@ -198,12 +129,6 @@ class _ParkingScreenState extends ConsumerState<ParkingScreen> {
                     ? LatLng(last.latitude, last.longitude)
                     : const LatLng(51.5, 10.0);
 
-                if (last != null) {
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                    _prefetchTilesAround(center);
-                  });
-                }
-
                 return Card(
                   margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                   clipBehavior: Clip.antiAlias,
@@ -211,12 +136,17 @@ class _ParkingScreenState extends ConsumerState<ParkingScreen> {
                     mapController: _mapController,
                     options: MapOptions(initialCenter: center, initialZoom: 15),
                     children: [
-                      TileLayer(
-                        urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                        userAgentPackageName: 'com.carcoop.app',
-                        tileProvider: _CachedTileProvider(),
-                      ),
+                      const _OpenStreetMapTiles(),
                       MarkerLayer(markers: markers),
+                      SimpleAttributionLayer.singleLink(
+                        text: '© OpenStreetMap contributors',
+                        backgroundColor: Theme.of(context).colorScheme.surface,
+                        foregroundColor: Theme.of(context).colorScheme.primary,
+                        onTap: () => launchUrl(
+                          Uri.parse('https://www.openstreetmap.org/copyright'),
+                          mode: LaunchMode.externalApplication,
+                        ),
+                      ),
                     ],
                   ),
                 );
@@ -265,4 +195,21 @@ class _ParkingScreenState extends ConsumerState<ParkingScreen> {
     _mapController.dispose();
     super.dispose();
   }
+}
+
+/// Keep the tile client alive across parking screen rebuilds. TileLayer
+/// disposes its provider when the map is removed.
+class _OpenStreetMapTiles extends StatelessWidget {
+  const _OpenStreetMapTiles();
+
+  @override
+  Widget build(BuildContext context) => TileLayer(
+    urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    // Only request visible tiles. flutter_map honours the server's cache
+    // headers and revalidates stale tiles with conditional requests.
+    panBuffer: 0,
+    tileProvider: NetworkTileProvider(
+      headers: {'User-Agent': 'CarCoop (net.carcoop.app; +https://car-coop.net)'},
+    ),
+  );
 }
