@@ -2,12 +2,6 @@ Car Coop is the mobile companion app for the self-hosted Car Coop platform.
 
 Use it to manage everyday tasks inside a private car-sharing group:
 
-- book vehicles with calendar and list views
-- read the car handbook and view attached photos
-- record trips, mileage, and shared costs
-- track expenses and payments between members
-- post updates on the group message board
-- save the current parking position and navigate back to the car
-- choose the server URL of your own Car Coop instance
+<ul><li><b>book vehicles</b> with calendar and list views</li><li><b>record trips</b>, mileage, and shared costs</li><li><b>track expenses and payments</b> between members</li><li><b>post updates</b> on the group message board</li><li><b>save the current parking position</b> and navigate back to the car</li><li><b>choose the server URL</b> of your own Car Coop instance</li></ul>
 
 The app is designed for groups that want a practical mobile client without depending on a centralized service.

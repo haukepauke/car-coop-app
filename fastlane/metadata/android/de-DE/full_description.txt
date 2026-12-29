@@ -1,0 +1,7 @@
+Car Coop ist die mobile Begleit-App für die selbst gehostete Car-Coop-Plattform.
+
+Mit der App erledigt Ihr die täglichen Aufgaben in Eurer privaten Carsharing-Gruppe.
+
+<ul><li><b>Fahrzeuge buchen</b> – in der Kalender- oder Listenansicht</li><li><b>Fahrten, Kilometerstände und gemeinsame Kosten</b> erfassen</li><li><b>Ausgaben und Zahlungen</b> zwischen den Mitgliedern im Blick behalten</li><li><b>Neuigkeiten</b> auf der Pinnwand Eurer Gruppe teilen</li><li><b>Den aktuellen Parkplatz speichern</b> und Euch zum Auto zurückführen lassen</li><li><b>Die Server-URL</b> Eurer eigenen Car-Coop-Instanz festlegen</li></ul>
+
+Die App richtet sich an Gruppen, die Car Coop bequem auf dem Smartphone nutzen möchten, ohne auf einen zentralen Dienst angewiesen zu sein.

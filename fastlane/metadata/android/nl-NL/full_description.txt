@@ -1,0 +1,7 @@
+Car Coop is de mobiele app bij het Car Coop-platform dat je zelf host.
+
+Met de app regel je de dagelijkse zaken binnen je eigen autodeelgroep.
+
+<ul><li><b>Voertuigen reserveren</b> via de kalender of de lijstweergave</li><li><b>Ritten, kilometerstanden en gedeelde kosten</b> vastleggen</li><li><b>Uitgaven en betalingen</b> tussen groepsleden bijhouden</li><li><b>Nieuws delen</b> op het prikbord van de groep</li><li><b>De huidige parkeerplek opslaan</b> en terug naar de auto navigeren</li><li><b>De server-URL</b> van je eigen Car Coop-installatie instellen</li></ul>
+
+De app is bedoeld voor groepen die Car Coop eenvoudig op hun telefoon willen gebruiken zonder afhankelijk te zijn van een centrale dienst.
