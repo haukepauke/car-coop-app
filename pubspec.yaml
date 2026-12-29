@@ -65,24 +65,51 @@ flutter_launcher_icons:
   android: true
   ios: true
   remove_alpha_ios: true
-  image_path: "assets/images/logo_round.png"
-  image_path_ios: "assets/images/logo.png" # Provide a square, opaque version here
-  adaptive_icon_background: "#ffffff"
-  adaptive_icon_foreground: "assets/images/logo.png"
+  image_path: "assets/paper/tuktuk.png"
+  background_color_ios: "#fff7e7"
+  adaptive_icon_background: "#fff7e7"
+  adaptive_icon_foreground: "assets/paper/tuktuk.png"
 
 flutter_native_splash:
-  color: "#ffffff"
-  color_dark: "#121212"
-  image: assets/images/logo_round.png
-  image_dark: assets/images/logo_round.png
+  color: "#fff7e7"
+  color_dark: "#271e22"
+  image: assets/paper/tuktuk.png
+  image_dark: assets/paper/tuktuk.png
   android_12:
-    color: "#ffffff"
-    color_dark: "#121212"
-    image: assets/images/logo_round.png
-    image_dark: assets/images/logo_round.png
+    color: "#fff7e7"
+    color_dark: "#271e22"
+    image: assets/paper/tuktuk.png
+    image_dark: assets/paper/tuktuk.png
 
 flutter:
   uses-material-design: true
   generate: true
   assets:
-    - assets/images/
+    - assets/paper/
+    - assets/fonts/Fraunces-OFL.txt
+    - assets/fonts/OpenSans-OFL.txt
+    - assets/fonts/FontAwesome-OFL.txt
+  fonts:
+    - family: Fraunces
+      fonts:
+        - asset: assets/fonts/Fraunces-900.ttf
+          weight: 900
+    - family: FrauncesExtended
+      fonts:
+        - asset: assets/fonts/FrauncesExtended-900.ttf
+          weight: 900
+    - family: OpenSans
+      fonts:
+        - asset: assets/fonts/OpenSans-400.ttf
+          weight: 400
+        - asset: assets/fonts/OpenSans-700.ttf
+          weight: 700
+    - family: OpenSansExtended
+      fonts:
+        - asset: assets/fonts/OpenSansExtended-400.ttf
+          weight: 400
+        - asset: assets/fonts/OpenSansExtended-700.ttf
+          weight: 700
+    - family: FontAwesomeSolid
+      fonts:
+        - asset: assets/fonts/FontAwesomeSolid.ttf

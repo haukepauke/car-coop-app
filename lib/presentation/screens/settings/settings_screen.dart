@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/paper_icons.dart';
 import '../../../data/api/user_api.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/auth_provider.dart';
@@ -53,25 +54,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: _goBack,
-        ),
+        leading: IconButton(icon: const Icon(PaperIcons.arrowLeft), onPressed: _goBack),
         title: Text(l10n.settings),
       ),
       body: ListView(
         children: [
           if (currentUser != null)
             ListTile(
-              leading: const Icon(Icons.person),
+              leading: const Icon(PaperIcons.user),
               title: Text(currentUser.name),
               subtitle: Text(currentUser.email),
             ),
           const Divider(),
           ListTile(
-            leading: const Icon(Icons.dark_mode_outlined),
+            leading: const Icon(PaperIcons.moon),
             title: Text(l10n.settingsTheme),
             trailing: DropdownButton<ThemeMode>(
+              icon: const Icon(PaperIcons.caretDown, size: 16),
               value: themeMode,
               underline: const SizedBox(),
               items: [
@@ -86,9 +85,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
           const Divider(),
           ListTile(
-            leading: const Icon(Icons.language),
+            leading: const Icon(PaperIcons.globe),
             title: Text(l10n.settingsLanguage),
             trailing: DropdownButton<String>(
+              icon: const Icon(PaperIcons.caretDown, size: 16),
               value: localeCode ?? 'en',
               underline: const SizedBox(),
               items: localeLabels.entries
@@ -99,31 +99,33 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
           const Divider(),
           SwitchListTile(
-            secondary: const Icon(Icons.bolt_outlined),
+            secondary: const Icon(PaperIcons.bolt),
             title: Text(l10n.settingsQuickActions),
             value: quickActionsEnabled,
             onChanged: (value) => saveQuickActionsEnabled(ref, value),
           ),
           const Divider(),
-          ref.watch(carsProvider).maybeWhen(
-            data: (collection) {
-              if (collection.members.length < 2) return const SizedBox.shrink();
-              return ListTile(
-                leading: const Icon(Icons.directions_car_outlined),
-                title: Text(l10n.settingsSwitchCar),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () {
-                  ref.read(selectedCarIdProvider.notifier).state = null;
-                  context.go('/cars');
+          ref
+              .watch(carsProvider)
+              .maybeWhen(
+                data: (collection) {
+                  if (collection.members.length < 2) return const SizedBox.shrink();
+                  return ListTile(
+                    leading: const Icon(PaperIcons.car),
+                    title: Text(l10n.settingsSwitchCar),
+                    trailing: const Icon(PaperIcons.chevronRight),
+                    onTap: () {
+                      ref.read(selectedCarIdProvider.notifier).state = null;
+                      context.go('/cars');
+                    },
+                  );
                 },
-              );
-            },
-            orElse: () => const SizedBox.shrink(),
-          ),
+                orElse: () => const SizedBox.shrink(),
+              ),
           const Divider(),
           ListTile(
-            leading: const Icon(Icons.logout, color: Colors.red),
-            title: Text(l10n.signOut, style: const TextStyle(color: Colors.red)),
+            leading: Icon(PaperIcons.rightFromBracket, color: Theme.of(context).colorScheme.error),
+            title: Text(l10n.signOut, style: TextStyle(color: Theme.of(context).colorScheme.error)),
             onTap: _logout,
           ),
         ],

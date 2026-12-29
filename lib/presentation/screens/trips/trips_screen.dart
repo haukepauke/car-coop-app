@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/theme/paper_icons.dart';
 import '../../../data/api/trip_api.dart';
 import '../../../data/models/trip.dart';
 import '../../../l10n/app_localizations.dart';
@@ -32,7 +33,7 @@ class TripsScreen extends ConsumerWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          PageHeader(icon: Icons.route_outlined, title: l10n.tripsTitle),
+          PageHeader(icon: PaperArt.trip, title: l10n.tripsTitle),
           Expanded(
             child: AsyncValueWidget(
               value: tripsAsync,
@@ -40,7 +41,7 @@ class TripsScreen extends ConsumerWidget {
                 final trips = collection.members;
                 if (trips.isEmpty) {
                   return FriendlyEmptyState(
-                    icon: Icons.route_outlined,
+                    icon: PaperArt.pigeonMap,
                     title: l10n.noTrips,
                     actionLabel: l10n.newTrip,
                     onAction: () => context.push('/trips/new'),
@@ -78,7 +79,7 @@ class TripsScreen extends ConsumerWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => context.push('/trips/new'),
-        child: const Icon(Icons.add),
+        child: const Icon(PaperIcons.plus),
       ),
     );
   }
@@ -126,10 +127,7 @@ class _TripCard extends StatelessWidget {
                       style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                     ),
                     if (trip.endTime != null)
-                      Text(
-                        '→ ${dateFmt.format(trip.endTime!)}',
-                        style: theme.textTheme.bodyMedium,
-                      ),
+                      Text('→ ${dateFmt.format(trip.endTime!)}', style: theme.textTheme.bodyMedium),
                     const SizedBox(height: 6),
                     // Mileage row
                     Wrap(
@@ -141,10 +139,7 @@ class _TripCard extends StatelessWidget {
                             value: '${trip.startMileage} $distanceUnit',
                           ),
                         if (trip.endMileage != null)
-                          _InfoChip(
-                            label: l10n.tripEnd,
-                            value: '${trip.endMileage} $distanceUnit',
-                          ),
+                          _InfoChip(label: l10n.tripEnd, value: '${trip.endMileage} $distanceUnit'),
                         if (trip.distanceKm > 0)
                           _InfoChip(
                             label: l10n.tripDistance,
@@ -181,10 +176,7 @@ class _TripCard extends StatelessWidget {
                   ],
                 ),
               ),
-              IconButton(
-                icon: const Icon(Icons.edit_outlined),
-                onPressed: onEdit,
-              ),
+              IconButton(icon: const Icon(PaperIcons.penToSquare), onPressed: onEdit),
             ],
           ),
         ),
@@ -207,9 +199,10 @@ class _InfoChip extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(label, style: theme.textTheme.labelSmall?.copyWith(
-          color: theme.colorScheme.onSurfaceVariant,
-        ),),
+        Text(
+          label,
+          style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+        ),
         Text(
           value,
           style: theme.textTheme.bodySmall?.copyWith(

@@ -4,15 +4,16 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
+import '../../../core/theme/paper_icons.dart';
+import '../../../data/api/booking_api.dart';
 import '../../../data/models/booking.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/booking_provider.dart';
 import '../../../providers/car_provider.dart';
 import '../../widgets/common/async_value_widget.dart';
 import '../../widgets/common/confirm_dialog.dart';
-import '../../widgets/common/page_header.dart';
 import '../../widgets/common/friendly_empty_state.dart';
-import '../../../data/api/booking_api.dart';
+import '../../widgets/common/page_header.dart';
 
 class BookingsScreen extends ConsumerStatefulWidget {
   const BookingsScreen({super.key});
@@ -53,12 +54,12 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen>
     return Scaffold(
       body: Column(
         children: [
-          PageHeader(icon: Icons.calendar_month_outlined, title: l10n.bookingsTitle),
+          PageHeader(icon: PaperArt.calendar, title: l10n.bookingsTitle),
           TabBar(
             controller: _tabController,
             tabs: [
-              Tab(icon: const Icon(Icons.calendar_month), text: l10n.bookingsCalendar),
-              Tab(icon: const Icon(Icons.list), text: l10n.bookingsList),
+              Tab(icon: const Icon(PaperIcons.calendarDays), text: l10n.bookingsCalendar),
+              Tab(icon: const Icon(PaperIcons.list), text: l10n.bookingsList),
             ],
           ),
           Expanded(
@@ -90,7 +91,7 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen>
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => context.push('/bookings/new'),
-        child: const Icon(Icons.add),
+        child: const Icon(PaperIcons.plus),
       ),
     );
   }
@@ -111,8 +112,7 @@ class _CalendarTab extends StatelessWidget {
 
   List<Booking> _eventsForDay(DateTime day) {
     return bookings.where((b) {
-      return (b.startTime.isBefore(day.add(const Duration(days: 1))) &&
-          b.endTime.isAfter(day));
+      return (b.startTime.isBefore(day.add(const Duration(days: 1))) && b.endTime.isAfter(day));
     }).toList();
   }
 
@@ -120,38 +120,69 @@ class _CalendarTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final locale = Localizations.localeOf(context).toString();
 
-    return Column(
+    final colors = Theme.of(context).colorScheme;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
       children: [
-        TableCalendar<Booking>(
-          firstDay: DateTime.utc(2020),
-          lastDay: DateTime.utc(2030),
-          focusedDay: focusedDay,
-          locale: locale,
-          selectedDayPredicate: (day) => isSameDay(selectedDay, day),
-          eventLoader: _eventsForDay,
-          onDaySelected: onDaySelected,
-          calendarStyle: const CalendarStyle(
-            markerDecoration: BoxDecoration(
-              color: Colors.blue,
-              shape: BoxShape.circle,
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(6),
+            child: TableCalendar<Booking>(
+              headerStyle: HeaderStyle(
+                leftChevronIcon: const Icon(PaperIcons.chevronLeft, size: 16),
+                rightChevronIcon: const Icon(PaperIcons.chevronRight, size: 16),
+                titleTextStyle: Theme.of(context).textTheme.titleMedium!,
+                formatButtonVisible: false,
+                titleCentered: true,
+              ),
+              daysOfWeekHeight: 26,
+              rowHeight: 44,
+              daysOfWeekStyle: DaysOfWeekStyle(
+                weekdayStyle: TextStyle(color: colors.primary, fontWeight: FontWeight.bold),
+                weekendStyle: TextStyle(color: colors.secondary, fontWeight: FontWeight.bold),
+              ),
+              firstDay: DateTime.utc(2020),
+              lastDay: DateTime.utc(2030),
+              focusedDay: focusedDay,
+              locale: locale,
+              selectedDayPredicate: (day) => isSameDay(selectedDay, day),
+              eventLoader: _eventsForDay,
+              onDaySelected: onDaySelected,
+              calendarStyle: CalendarStyle(
+                todayDecoration: BoxDecoration(
+                  color: colors.tertiaryContainer,
+                  shape: BoxShape.circle,
+                ),
+                todayTextStyle: TextStyle(
+                  color: colors.onTertiaryContainer,
+                  fontWeight: FontWeight.bold,
+                ),
+                selectedDecoration: BoxDecoration(color: colors.primary, shape: BoxShape.circle),
+                selectedTextStyle: TextStyle(color: colors.onPrimary, fontWeight: FontWeight.bold),
+                outsideTextStyle: TextStyle(
+                  color: colors.onSurfaceVariant,
+                  fontStyle: FontStyle.italic,
+                ),
+                weekendTextStyle: TextStyle(color: colors.secondary),
+                markerDecoration: BoxDecoration(color: colors.secondary, shape: BoxShape.circle),
+              ),
             ),
           ),
         ),
         if (selectedDay != null) ...[
           const Divider(),
-          Expanded(
-            child: ListView(
-              children: _eventsForDay(selectedDay!).map((b) {
-                return ListTile(
-                  title: Text(b.purpose ?? 'Booking'),
-                  subtitle: Text(
-                    '${DateFormat.Hm(locale).format(b.startTime)} – '
-                    '${DateFormat.Hm(locale).format(b.endTime)}',
-                  ),
-                );
-              }).toList(),
-            ),
-          ),
+          ..._eventsForDay(selectedDay!).map((b) {
+            return Card(
+              margin: const EdgeInsets.fromLTRB(12, 4, 16, 8),
+              child: ListTile(
+                title: Text(b.purpose ?? 'Booking'),
+                subtitle: Text(
+                  '${DateFormat.Hm(locale).format(b.startTime)} – '
+                  '${DateFormat.Hm(locale).format(b.endTime)}',
+                ),
+              ),
+            );
+          }),
         ],
       ],
     );
@@ -170,7 +201,7 @@ class _ListTab extends ConsumerWidget {
 
     if (bookings.isEmpty) {
       return FriendlyEmptyState(
-        icon: Icons.calendar_month_outlined,
+        icon: PaperArt.pigeonSleeping,
         title: l10n.noBookings,
         actionLabel: l10n.newBooking,
         onAction: () => context.push('/bookings/new'),
@@ -183,25 +214,28 @@ class _ListTab extends ConsumerWidget {
       itemCount: bookings.length,
       itemBuilder: (context, index) {
         final b = bookings[index];
-        return ListTile(
-          title: Text(b.purpose ?? 'Booking by ${b.user?.name ?? 'Unknown'}'),
-          subtitle: Text('${fmt.format(b.startTime)} – ${fmt.format(b.endTime)}'),
-          trailing: IconButton(
-            icon: const Icon(Icons.edit_outlined),
-            onPressed: () => context.push('/bookings/${b.id}/edit'),
+        return Card(
+          margin: const EdgeInsets.fromLTRB(12, 4, 16, 8),
+          child: ListTile(
+            title: Text(b.purpose ?? 'Booking by ${b.user?.name ?? 'Unknown'}'),
+            subtitle: Text('${fmt.format(b.startTime)} – ${fmt.format(b.endTime)}'),
+            trailing: IconButton(
+              icon: const Icon(PaperIcons.penToSquare),
+              onPressed: () => context.push('/bookings/${b.id}/edit'),
+            ),
+            onLongPress: () async {
+              final confirmed = await showConfirmDialog(
+                context,
+                title: l10n.deleteBooking,
+                message: l10n.deleteBookingConfirm,
+                confirmLabel: l10n.delete,
+              );
+              if (confirmed) {
+                await ref.read(bookingApiProvider).deleteBooking(b.id);
+                ref.invalidate(bookingsProvider(carId));
+              }
+            },
           ),
-          onLongPress: () async {
-            final confirmed = await showConfirmDialog(
-              context,
-              title: l10n.deleteBooking,
-              message: l10n.deleteBookingConfirm,
-              confirmLabel: l10n.delete,
-            );
-            if (confirmed) {
-              await ref.read(bookingApiProvider).deleteBooking(b.id);
-              ref.invalidate(bookingsProvider(carId));
-            }
-          },
         );
       },
     );

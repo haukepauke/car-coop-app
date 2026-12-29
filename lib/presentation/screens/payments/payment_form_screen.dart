@@ -3,8 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/extensions/string_extensions.dart';
 import '../../../core/extensions/exception_extensions.dart';
+import '../../../core/extensions/string_extensions.dart';
+import '../../../core/theme/paper_icons.dart';
 import '../../../data/api/payment_api.dart';
 import '../../../data/models/payment.dart';
 import '../../../l10n/app_localizations.dart';
@@ -74,9 +75,7 @@ class _PaymentFormScreenState extends ConsumerState<PaymentFormScreen> {
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context)!;
     if (!_formKey.currentState!.validate()) return;
-    if (_paidByUserId != null &&
-        _paidToUserId != null &&
-        _paidByUserId == _paidToUserId) {
+    if (_paidByUserId != null && _paidToUserId != null && _paidByUserId == _paidToUserId) {
       await showAppMessageDialog(
         context,
         message: l10n.paymentSenderReceiverMustDiffer,
@@ -143,7 +142,7 @@ class _PaymentFormScreenState extends ConsumerState<PaymentFormScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ListTile(
-                leading: const Icon(Icons.calendar_today),
+                leading: const Icon(PaperIcons.calendarDay),
                 title: Text(l10n.date),
                 subtitle: Text(dateFmt.format(_date)),
                 onTap: _pickDate,
@@ -154,10 +153,7 @@ class _PaymentFormScreenState extends ConsumerState<PaymentFormScreen> {
               TextFormField(
                 controller: _amountController,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(
-                  labelText: l10n.expenseAmount,
-                  border: const OutlineInputBorder(),
-                ),
+                decoration: InputDecoration(labelText: l10n.expenseAmount),
                 validator: (v) {
                   if (v == null || v.isEmpty) return l10n.amountRequired;
                   final amount = double.tryParse(v);
@@ -168,40 +164,31 @@ class _PaymentFormScreenState extends ConsumerState<PaymentFormScreen> {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
+                icon: const Icon(PaperIcons.caretDown, size: 16),
                 key: ValueKey('type-$_type'),
                 initialValue: _type,
-                decoration: InputDecoration(
-                  labelText: l10n.paymentType,
-                  border: const OutlineInputBorder(),
-                ),
+                decoration: InputDecoration(labelText: l10n.paymentType),
                 items: Payment.types
-                    .map((t) => DropdownMenuItem(
-                          value: t,
-                          child: Text(_typeLabel(l10n, t)),
-                        ),)
+                    .map((t) => DropdownMenuItem(value: t, child: Text(_typeLabel(l10n, t))))
                     .toList(),
                 onChanged: (v) => setState(() => _type = v!),
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<int>(
+                icon: const Icon(PaperIcons.caretDown, size: 16),
                 key: ValueKey('paidBy-$_paidByUserId'),
                 initialValue: _paidByUserId,
-                decoration: InputDecoration(
-                  labelText: l10n.paymentFrom,
-                  border: const OutlineInputBorder(),
-                ),
+                decoration: InputDecoration(labelText: l10n.paymentFrom),
                 items: memberItems,
                 onChanged: (v) => setState(() => _paidByUserId = v),
                 validator: (v) => v == null ? l10n.paymentSelectPaidBy : null,
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<int>(
+                icon: const Icon(PaperIcons.caretDown, size: 16),
                 key: ValueKey('paidTo-$_paidToUserId'),
                 initialValue: _paidToUserId,
-                decoration: InputDecoration(
-                  labelText: l10n.paymentTo,
-                  border: const OutlineInputBorder(),
-                ),
+                decoration: InputDecoration(labelText: l10n.paymentTo),
                 items: memberItems,
                 onChanged: (v) => setState(() => _paidToUserId = v),
                 validator: (v) {
@@ -215,10 +202,7 @@ class _PaymentFormScreenState extends ConsumerState<PaymentFormScreen> {
               const SizedBox(height: 16),
               TextFormField(
                 controller: _commentController,
-                decoration: InputDecoration(
-                  labelText: l10n.tripComment,
-                  border: const OutlineInputBorder(),
-                ),
+                decoration: InputDecoration(labelText: l10n.tripComment),
                 maxLines: 3,
               ),
               const SizedBox(height: 24),

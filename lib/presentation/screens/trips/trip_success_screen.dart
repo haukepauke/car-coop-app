@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/paper_icons.dart';
 import '../../../data/models/trip.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/car_provider.dart';
@@ -20,32 +21,26 @@ class TripSuccessScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.tripRecorded),
-        automaticallyImplyLeading: false,
-      ),
+      appBar: AppBar(title: Text(l10n.tripRecorded), automaticallyImplyLeading: false),
       body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.check_circle_outline, size: 80, color: Colors.green),
+              PaperArt.pigeonCelebrating.image(96),
               const SizedBox(height: 24),
-              Text(
-                l10n.tripSaved,
-                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-              ),
+              Text(l10n.tripSaved, style: Theme.of(context).textTheme.headlineSmall),
               const SizedBox(height: 32),
               _StatCard(
-                icon: Icons.route,
+                icon: PaperIcons.route,
                 label: l10n.tripDistance,
                 value: '${distance.toStringAsFixed(0)} $distanceUnit',
               ),
               if (trip.costs != null) ...[
                 const SizedBox(height: 16),
                 _StatCard(
-                  icon: Icons.euro_outlined,
+                  icon: PaperIcons.euroSign,
                   label: l10n.tripCosts,
                   value: '${trip.costs!.toStringAsFixed(2)} $currency',
                 ),
@@ -88,9 +83,9 @@ class _StatCard extends StatelessWidget {
                 Text(label, style: Theme.of(context).textTheme.labelMedium),
                 Text(
                   value,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
                 ),
               ],
             ),

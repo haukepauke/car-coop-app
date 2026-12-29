@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../../core/extensions/exception_extensions.dart';
+import '../../../core/theme/paper_icons.dart';
 import 'friendly_empty_state.dart';
 
 class AsyncValueWidget<T> extends StatelessWidget {
@@ -24,10 +26,7 @@ class AsyncValueWidget<T> extends StatelessWidget {
       loading: () => loading ?? const Center(child: CircularProgressIndicator()),
       error: (e, st) => error != null
           ? error!(e, st)
-          : FriendlyEmptyState(
-              icon: Icons.cloud_off_outlined,
-              title: e.toLocalizedMessage(context),
-            ),
+          : FriendlyEmptyState(icon: PaperArt.pigeonWrench, title: e.toLocalizedMessage(context)),
     );
   }
 }

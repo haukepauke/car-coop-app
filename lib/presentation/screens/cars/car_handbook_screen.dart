@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/extensions/exception_extensions.dart';
+import '../../../core/theme/paper_icons.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/car_handbook_provider.dart';
 import '../../../providers/car_provider.dart';
@@ -44,7 +45,7 @@ class CarHandbookScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(PaperIcons.arrowLeft),
           tooltip: materialL10n.backButtonTooltip,
           onPressed: () => _leaveHandbook(context),
         ),
@@ -58,10 +59,8 @@ class CarHandbookScreen extends ConsumerWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  error.toLocalizedMessage(context),
-                  textAlign: TextAlign.center,
-                ),
+                PaperArt.pigeonWrench.image(72),
+                Text(error.toLocalizedMessage(context), textAlign: TextAlign.center),
                 const SizedBox(height: 12),
                 FilledButton(
                   onPressed: () => ref.invalidate(carHandbookProvider(carId)),
@@ -84,9 +83,7 @@ class CarHandbookScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
               children: [
                 Text(
-                  l10n.handbookLastUpdated(
-                    dateFormat.format(handbook.updatedAt),
-                  ),
+                  l10n.handbookLastUpdated(dateFormat.format(handbook.updatedAt)),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -106,12 +103,7 @@ class CarHandbookScreen extends ConsumerWidget {
                       decoration: TextDecoration.underline,
                     ),
                     blockquoteDecoration: BoxDecoration(
-                      border: Border(
-                        left: BorderSide(
-                          color: theme.colorScheme.primary,
-                          width: 4,
-                        ),
-                      ),
+                      border: Border(left: BorderSide(color: theme.colorScheme.primary, width: 4)),
                     ),
                     codeblockDecoration: BoxDecoration(
                       color: theme.colorScheme.surfaceContainerHighest,
@@ -119,26 +111,20 @@ class CarHandbookScreen extends ConsumerWidget {
                     ),
                     code: theme.textTheme.bodyMedium?.copyWith(
                       fontFamily: 'monospace',
-                      backgroundColor:
-                          theme.colorScheme.surfaceContainerHighest,
+                      backgroundColor: theme.colorScheme.surfaceContainerHighest,
                     ),
                   ),
                 ),
                 if (handbook.attachmentUrls.isNotEmpty) ...[
                   const SizedBox(height: 20),
-                  Text(
-                    l10n.handbookAttachments,
-                    style: theme.textTheme.titleMedium,
-                  ),
+                  Text(l10n.handbookAttachments, style: theme.textTheme.titleMedium),
                   const SizedBox(height: 10),
-                  _AttachmentGrid(
-                    urls: handbook.attachmentUrls,
-                  ),
+                  _AttachmentGrid(urls: handbook.attachmentUrls),
                 ],
                 const SizedBox(height: 24),
                 OutlinedButton.icon(
                   onPressed: () => _leaveHandbook(context),
-                  icon: const Icon(Icons.close),
+                  icon: const Icon(PaperIcons.xmark),
                   label: Text(materialL10n.closeButtonLabel),
                 ),
               ],
@@ -151,9 +137,7 @@ class CarHandbookScreen extends ConsumerWidget {
 }
 
 class _AttachmentGrid extends ConsumerWidget {
-  const _AttachmentGrid({
-    required this.urls,
-  });
+  const _AttachmentGrid({required this.urls});
 
   final List<String> urls;
 
@@ -175,10 +159,7 @@ class _AttachmentGrid extends ConsumerWidget {
         return GestureDetector(
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
-              builder: (_) => _AttachmentViewer(
-                url: url,
-                heroTag: heroTag,
-              ),
+              builder: (_) => _AttachmentViewer(url: url, heroTag: heroTag),
             ),
           ),
           child: Hero(
@@ -186,12 +167,10 @@ class _AttachmentGrid extends ConsumerWidget {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(8),
               child: attachmentAsync.when(
-                loading: () => const Center(
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
+                loading: () => const Center(child: CircularProgressIndicator(strokeWidth: 2)),
                 error: (_, _) => const ColoredBox(
                   color: Colors.black12,
-                  child: Icon(Icons.broken_image_outlined),
+                  child: Icon(PaperIcons.fileCircleXmark),
                 ),
                 data: (bytes) => Image.memory(
                   bytes,
@@ -209,10 +188,7 @@ class _AttachmentGrid extends ConsumerWidget {
 }
 
 class _AttachmentViewer extends ConsumerWidget {
-  const _AttachmentViewer({
-    required this.url,
-    required this.heroTag,
-  });
+  const _AttachmentViewer({required this.url, required this.heroTag});
 
   final String url;
   final String heroTag;
@@ -223,10 +199,7 @@ class _AttachmentViewer extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: Colors.black,
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-      ),
+      appBar: AppBar(backgroundColor: Colors.black, foregroundColor: Colors.white),
       body: Center(
         child: Hero(
           tag: heroTag,
@@ -234,18 +207,10 @@ class _AttachmentViewer extends ConsumerWidget {
             minScale: 0.8,
             maxScale: 4,
             child: attachmentAsync.when(
-              loading: () => const Center(
-                child: CircularProgressIndicator(color: Colors.white),
-              ),
-              error: (_, _) => const Icon(
-                Icons.broken_image_outlined,
-                color: Colors.white,
-                size: 48,
-              ),
-              data: (bytes) => Image.memory(
-                bytes,
-                fit: BoxFit.contain,
-              ),
+              loading: () => const Center(child: CircularProgressIndicator(color: Colors.white)),
+              error: (_, _) =>
+                  const Icon(PaperIcons.fileCircleXmark, color: Colors.white, size: 48),
+              data: (bytes) => Image.memory(bytes, fit: BoxFit.contain),
             ),
           ),
         ),

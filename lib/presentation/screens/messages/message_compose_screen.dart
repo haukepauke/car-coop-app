@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../core/theme/paper_icons.dart';
 import '../../../data/api/message_api.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/car_provider.dart';
@@ -15,8 +16,7 @@ class MessageComposeScreen extends ConsumerStatefulWidget {
   const MessageComposeScreen({super.key});
 
   @override
-  ConsumerState<MessageComposeScreen> createState() =>
-      _MessageComposeScreenState();
+  ConsumerState<MessageComposeScreen> createState() => _MessageComposeScreenState();
 }
 
 class _MessageComposeScreenState extends ConsumerState<MessageComposeScreen> {
@@ -57,7 +57,9 @@ class _MessageComposeScreenState extends ConsumerState<MessageComposeScreen> {
     setState(() => _loading = true);
     try {
       final carId = ref.read(selectedCarIdProvider)!;
-      await ref.read(messageApiProvider).createMessage(
+      await ref
+          .read(messageApiProvider)
+          .createMessage(
             carId: carId,
             content: _contentController.text.trim(),
             photoPaths: _photos.map((f) => f.path).toList(),
@@ -66,11 +68,7 @@ class _MessageComposeScreenState extends ConsumerState<MessageComposeScreen> {
       if (mounted) context.pop();
     } catch (e) {
       if (mounted) {
-        await showAppMessageDialog(
-          context,
-          message: e.toString(),
-          type: AppMessageType.error,
-        );
+        await showAppMessageDialog(context, message: e.toString(), type: AppMessageType.error);
       }
     } finally {
       setState(() => _loading = false);
@@ -88,9 +86,7 @@ class _MessageComposeScreenState extends ConsumerState<MessageComposeScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.newMessage),
-      ),
+      appBar: AppBar(title: Text(l10n.newMessage)),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -101,10 +97,7 @@ class _MessageComposeScreenState extends ConsumerState<MessageComposeScreen> {
                 controller: _contentController,
                 maxLines: null,
                 expands: true,
-                decoration: InputDecoration(
-                  hintText: l10n.messageWriteHint,
-                  border: const OutlineInputBorder(),
-                ),
+                decoration: InputDecoration(hintText: l10n.messageWriteHint),
               ),
             ),
             const SizedBox(height: 12),
@@ -131,10 +124,14 @@ class _MessageComposeScreenState extends ConsumerState<MessageComposeScreen> {
                         right: 4,
                         child: GestureDetector(
                           onTap: () => setState(() => _photos.removeAt(index)),
-                          child: const CircleAvatar(
+                          child: CircleAvatar(
                             radius: 10,
-                            backgroundColor: Colors.red,
-                            child: Icon(Icons.close, size: 14, color: Colors.white),
+                            backgroundColor: Theme.of(context).colorScheme.error,
+                            child: Icon(
+                              PaperIcons.xmark,
+                              size: 14,
+                              color: Theme.of(context).colorScheme.onError,
+                            ),
                           ),
                         ),
                       ),
@@ -145,7 +142,7 @@ class _MessageComposeScreenState extends ConsumerState<MessageComposeScreen> {
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: _photos.length < 4 ? _pickPhoto : null,
-              icon: const Icon(Icons.photo_library_outlined),
+              icon: const Icon(PaperIcons.images),
               label: Text(l10n.messageAddPhotoCount(_photos.length)),
             ),
             const SizedBox(height: 12),

@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/paper_icons.dart';
 import '../../../l10n/app_localizations.dart';
 
-enum AppMessageType {
-  info,
-  success,
-  warning,
-  error,
-}
+enum AppMessageType { info, success, warning, error }
 
 Future<void> showAppMessageDialog(
   BuildContext context, {
@@ -18,25 +14,24 @@ Future<void> showAppMessageDialog(
   final l10n = AppLocalizations.of(context)!;
   final colorScheme = Theme.of(context).colorScheme;
 
-  final (icon, color) = switch (type) {
-    AppMessageType.info => (Icons.info_outline, colorScheme.primary),
-    AppMessageType.success => (Icons.check_circle_outline, Colors.green.shade700),
-    AppMessageType.warning => (Icons.warning_amber_outlined, Colors.orange.shade800),
-    AppMessageType.error => (Icons.error_outline, colorScheme.error),
+  final icon = switch (type) {
+    AppMessageType.info => PaperArt.pigeonGlasses.image(72),
+    AppMessageType.success => PaperArt.pigeonCelebrating.image(80),
+    AppMessageType.warning => Icon(
+      PaperIcons.triangleExclamation,
+      size: 40,
+      color: colorScheme.error,
+    ),
+    AppMessageType.error => PaperArt.pigeonWrench.image(72),
   };
 
   return showDialog<void>(
     context: context,
     builder: (ctx) => AlertDialog(
-      icon: Icon(icon, size: 40, color: color),
+      icon: icon,
       title: title != null ? Text(title, textAlign: TextAlign.center) : null,
       content: Text(message, textAlign: TextAlign.center),
-      actions: [
-        FilledButton(
-          onPressed: () => Navigator.of(ctx).pop(),
-          child: Text(l10n.ok),
-        ),
-      ],
+      actions: [FilledButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(l10n.ok))],
       actionsAlignment: MainAxisAlignment.center,
     ),
   );

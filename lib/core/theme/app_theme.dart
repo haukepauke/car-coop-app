@@ -1,199 +1,207 @@
 import 'package:flutter/material.dart';
 
-class AppTheme {
-  AppTheme._();
+import 'paper_icons.dart';
 
-  static ThemeData light() {
-    const primary = Color(0xFFD43BB8);
-    const secondary = Color(0xFF63C6F3);
-    const tertiary = Color(0xFF5E2BA8);
-    const surface = Color(0xFFFDF2FB);
-    const surfaceContainer = Color(0xFFF7D9F1);
-    const outline = Color(0xFFD6A7CB);
+abstract final class AppTheme {
+  static const paper = Color(0xfffff7e7);
+  static const ink = Color(0xff271e22);
+  static const raspberry = Color(0xffb71e4b);
+  static const yellow = Color(0xffffcb46);
+  static const teal = Color(0xff08665e);
+  static const mint = Color(0xffe2f2eb);
+  static const plum = Color(0xff76516b);
+  static const cream = Color(0xfffffdf7);
 
-    const scheme = ColorScheme(
-      brightness: Brightness.light,
-      primary: primary,
-      onPrimary: Colors.white,
-      primaryContainer: Color(0xFFF5B5EA),
-      onPrimaryContainer: Color(0xFF4D0B42),
-      secondary: secondary,
-      onSecondary: Color(0xFF09283B),
-      secondaryContainer: Color(0xFFC6EEFF),
-      onSecondaryContainer: Color(0xFF0F3B55),
-      tertiary: tertiary,
-      onTertiary: Colors.white,
-      tertiaryContainer: Color(0xFFD7C2FF),
-      onTertiaryContainer: Color(0xFF31105F),
-      error: Color(0xFFBA1A1A),
-      onError: Colors.white,
-      errorContainer: Color(0xFFFFDAD6),
-      onErrorContainer: Color(0xFF410002),
+  static ThemeData light() => _paper(false);
+  static ThemeData dark() => _paper(true);
+
+  static ThemeData _paper(bool dark) {
+    final background = dark ? ink : paper;
+    final surface = dark ? const Color(0xff382c32) : cream;
+    final text = dark ? paper : ink;
+    final accent = dark ? const Color(0xffff97af) : raspberry;
+    final muted = dark ? const Color(0xffdfbfd1) : plum;
+    final green = dark ? const Color(0xff82e2d2) : teal;
+    final panel = dark ? const Color(0xff193f3c) : mint;
+    final scheme = ColorScheme.fromSeed(
+      seedColor: teal,
+      brightness: dark ? Brightness.dark : Brightness.light,
+      primary: green,
+      onPrimary: dark ? ink : Colors.white,
+      primaryContainer: panel,
+      onPrimaryContainer: text,
+      secondary: accent,
+      onSecondary: dark ? ink : Colors.white,
+      secondaryContainer: dark ? const Color(0xff613046) : const Color(0xffffe4e9),
+      onSecondaryContainer: text,
+      tertiary: dark ? yellow : plum,
+      onTertiary: dark ? ink : Colors.white,
+      tertiaryContainer: yellow,
+      onTertiaryContainer: ink,
+      error: accent,
+      onError: dark ? ink : Colors.white,
       surface: surface,
-      onSurface: Color(0xFF251525),
-      onSurfaceVariant: Color(0xFF6E526C),
-      outline: outline,
-      outlineVariant: Color(0xFFE8C7DF),
-      shadow: Colors.black,
-      scrim: Colors.black,
-      inverseSurface: Color(0xFF392339),
-      onInverseSurface: Color(0xFFFCECF8),
-      inversePrimary: Color(0xFFFFAEEB),
-      surfaceTint: primary,
+      onSurface: text,
+      onSurfaceVariant: muted,
+      surfaceContainerLowest: background,
+      surfaceContainerLow: surface,
+      surfaceContainer: surface,
+      surfaceContainerHigh: panel,
+      surfaceContainerHighest: panel,
+      surfaceTint: Colors.transparent,
+      outline: text,
+      outlineVariant: muted,
+      inverseSurface: text,
+      onInverseSurface: background,
+      inversePrimary: dark ? teal : mint,
     );
-
-    return ThemeData(
-      useMaterial3: true,
+    final border = BorderSide(color: text, width: 2);
+    final card = _PaperShape(side: border);
+    final button = _PaperShape(side: border, borderRadius: BorderRadius.circular(11));
+    final base = ThemeData(
       colorScheme: scheme,
-      scaffoldBackgroundColor: surface,
+      fontFamily: 'OpenSans',
+      fontFamilyFallback: const ['OpenSansExtended'],
+      scaffoldBackgroundColor: background,
+    );
+    TextStyle heading(double size) => TextStyle(
+      fontFamily: 'Fraunces',
+      fontFamilyFallback: const ['FrauncesExtended'],
+      fontSize: size,
+      height: 1.12,
+      letterSpacing: -size * .04,
+      fontWeight: FontWeight.w900,
+      color: text,
+    );
+    final type = base.textTheme;
+    final typography = type.copyWith(
+      displayLarge: heading(48),
+      displayMedium: heading(42),
+      displaySmall: heading(36),
+      headlineLarge: heading(32),
+      headlineMedium: heading(28),
+      headlineSmall: heading(26),
+      titleLarge: type.titleLarge!.copyWith(fontSize: 19, fontWeight: FontWeight.w700),
+      titleMedium: type.titleMedium!.copyWith(fontWeight: FontWeight.w700),
+      bodyLarge: type.bodyLarge!.copyWith(fontSize: 17, height: 1.45),
+      bodyMedium: type.bodyMedium!.copyWith(fontSize: 15, height: 1.45),
+      labelLarge: type.labelLarge!.copyWith(fontSize: 16, fontWeight: FontWeight.w700),
+    );
+    final input = OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: border);
+    final action = FilledButton.styleFrom(
+      shape: button,
+      side: border,
+      backgroundColor: yellow,
+      foregroundColor: ink,
+      minimumSize: const Size(48, 48),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+      textStyle: typography.labelLarge,
+    );
+    return base.copyWith(
+      textTheme: typography,
       appBarTheme: AppBarTheme(
-        backgroundColor: Colors.transparent,
-        foregroundColor: scheme.onSurface,
+        backgroundColor: background,
+        foregroundColor: text,
+        titleTextStyle: heading(24),
         elevation: 0,
+        scrolledUnderElevation: 0,
         centerTitle: false,
+        shape: Border(bottom: border),
+      ),
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (_) => const Icon(PaperIcons.arrowLeft, size: 20),
+        closeButtonIconBuilder: (_) => const Icon(PaperIcons.xmark, size: 20),
       ),
       cardTheme: CardThemeData(
-        color: Colors.white.withAlpha(235),
+        color: surface,
         elevation: 0,
-        margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-          side: BorderSide(color: scheme.outlineVariant.withAlpha(110)),
-        ),
+        margin: const EdgeInsets.only(right: 4, bottom: 4),
+        shape: card,
       ),
-      inputDecorationTheme: InputDecorationTheme(
+      dialogTheme: DialogThemeData(
+        shape: card,
+        elevation: 0,
+        backgroundColor: surface,
+        titleTextStyle: heading(25),
+      ),
+      popupMenuTheme: PopupMenuThemeData(color: surface, shape: card, elevation: 0),
+      inputDecorationTheme: InputDecorationThemeData(
         filled: true,
-        fillColor: surfaceContainer.withAlpha(160),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: BorderSide(color: scheme.outlineVariant),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: BorderSide(color: scheme.outlineVariant),
+        fillColor: dark ? background : Colors.white,
+        border: input,
+        enabledBorder: input,
+        focusedBorder: input.copyWith(borderSide: BorderSide(color: green, width: 3)),
+        errorBorder: input.copyWith(borderSide: BorderSide(color: accent, width: 2)),
+        focusedErrorBorder: input.copyWith(borderSide: BorderSide(color: accent, width: 3)),
+        labelStyle: typography.bodyMedium!.copyWith(color: text, fontWeight: FontWeight.bold),
+        prefixIconColor: green,
+        suffixIconColor: green,
+      ),
+      filledButtonTheme: FilledButtonThemeData(style: action),
+      elevatedButtonTheme: ElevatedButtonThemeData(style: action),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: action.copyWith(
+          backgroundColor: WidgetStatePropertyAll(surface),
+          foregroundColor: WidgetStatePropertyAll(green),
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: scheme.primary,
-        foregroundColor: scheme.onPrimary,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-      ),
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-        ),
-      ),
-      outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-        ),
+        shape: button,
+        backgroundColor: yellow,
+        foregroundColor: ink,
+        elevation: 0,
+        highlightElevation: 0,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: const Color(0xFFFFF7FD),
-        indicatorColor: scheme.tertiaryContainer,
-        labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          final selected = states.contains(WidgetState.selected);
-          return TextStyle(
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected ? scheme.onTertiaryContainer : scheme.onSurfaceVariant,
-          );
-        }),
+        backgroundColor: background,
+        elevation: 0,
+        indicatorColor: panel,
+        indicatorShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => typography.labelSmall!.copyWith(
+            fontSize: 11,
+            letterSpacing: 0,
+            fontWeight: FontWeight.bold,
+            color: states.contains(WidgetState.selected) ? accent : text,
+          ),
+        ),
+      ),
+      tabBarTheme: TabBarThemeData(
+        labelColor: accent,
+        unselectedLabelColor: text,
+        indicatorColor: accent,
+        labelStyle: typography.labelLarge,
+      ),
+      listTileTheme: ListTileThemeData(iconColor: green, titleTextStyle: typography.titleMedium),
+      datePickerTheme: DatePickerThemeData(
+        backgroundColor: surface,
+        headerBackgroundColor: panel,
+        headerForegroundColor: text,
+        shape: card,
       ),
     );
   }
+}
 
-  static ThemeData dark() {
-    const primary = Color(0xFFFF78DE);
-    const secondary = Color(0xFF78D9FF);
-    const tertiary = Color(0xFFC49CFF);
-    const surface = Color(0xFF160D1D);
-    const surfaceContainer = Color(0xFF24122C);
+/// Paint the hard offset shadow outside the shape, keeping Material ink effects.
+class _PaperShape extends RoundedRectangleBorder {
+  const _PaperShape({
+    required super.side,
+    super.borderRadius = const BorderRadius.all(Radius.circular(16)),
+  });
 
-    const scheme = ColorScheme(
-      brightness: Brightness.dark,
-      primary: primary,
-      onPrimary: Color(0xFF5B114C),
-      primaryContainer: Color(0xFF7A1D68),
-      onPrimaryContainer: Color(0xFFFFD6F5),
-      secondary: secondary,
-      onSecondary: Color(0xFF003548),
-      secondaryContainer: Color(0xFF164A63),
-      onSecondaryContainer: Color(0xFFC7EEFF),
-      tertiary: tertiary,
-      onTertiary: Color(0xFF41206F),
-      tertiaryContainer: Color(0xFF59368A),
-      onTertiaryContainer: Color(0xFFEDDFFF),
-      error: Color(0xFFFFB4AB),
-      onError: Color(0xFF690005),
-      errorContainer: Color(0xFF93000A),
-      onErrorContainer: Color(0xFFFFDAD6),
-      surface: surface,
-      onSurface: Color(0xFFF5DFF1),
-      onSurfaceVariant: Color(0xFFD6BED2),
-      outline: Color(0xFF9E859A),
-      outlineVariant: Color(0xFF53404F),
-      shadow: Colors.black,
-      scrim: Colors.black,
-      inverseSurface: Color(0xFFF5DFF1),
-      onInverseSurface: Color(0xFF392339),
-      inversePrimary: Color(0xFFB9279C),
-      surfaceTint: primary,
+  @override
+  _PaperShape copyWith({BorderSide? side, BorderRadiusGeometry? borderRadius}) =>
+      _PaperShape(side: side ?? this.side, borderRadius: borderRadius ?? this.borderRadius);
+
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
+    final path = getOuterPath(rect, textDirection: textDirection);
+    final shadow = Path.combine(PathOperation.difference, path.shift(const Offset(3, 3)), path);
+    canvas.drawPath(
+      shadow,
+      Paint()..color = side.color == AppTheme.ink ? AppTheme.ink : Colors.black,
     );
-
-    return ThemeData(
-      useMaterial3: true,
-      colorScheme: scheme,
-      scaffoldBackgroundColor: const Color(0xFF110915),
-      appBarTheme: AppBarTheme(
-        backgroundColor: Colors.transparent,
-        foregroundColor: scheme.onSurface,
-        elevation: 0,
-        centerTitle: false,
-      ),
-      cardTheme: CardThemeData(
-        color: surfaceContainer,
-        elevation: 0,
-        margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-          side: BorderSide(color: scheme.outlineVariant.withAlpha(100)),
-        ),
-      ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: Colors.white.withAlpha(10),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: BorderSide(color: scheme.outlineVariant),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: BorderSide(color: scheme.outlineVariant),
-        ),
-      ),
-      floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: scheme.primary,
-        foregroundColor: scheme.onPrimary,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-      ),
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-        ),
-      ),
-      outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-        ),
-      ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: const Color(0xFF170D1E),
-        indicatorColor: scheme.primaryContainer.withAlpha(180),
-      ),
-    );
+    super.paint(canvas, rect, textDirection: textDirection);
   }
 }

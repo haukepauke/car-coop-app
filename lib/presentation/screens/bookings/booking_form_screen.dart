@@ -3,8 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/extensions/string_extensions.dart';
 import '../../../core/extensions/exception_extensions.dart';
+import '../../../core/extensions/string_extensions.dart';
+import '../../../core/theme/paper_icons.dart';
 import '../../../data/api/booking_api.dart';
 import '../../../data/models/booking.dart';
 import '../../../l10n/app_localizations.dart';
@@ -141,7 +142,7 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ListTile(
-                leading: const Icon(Icons.schedule),
+                leading: const Icon(PaperIcons.clock),
                 title: Text(l10n.bookingStartTime),
                 subtitle: Text(_startTime != null ? fmt.format(_startTime!) : l10n.notSet),
                 onTap: () => _pickDateTime(true),
@@ -150,7 +151,7 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
               ),
               const SizedBox(height: 8),
               ListTile(
-                leading: const Icon(Icons.schedule_outlined),
+                leading: const Icon(PaperIcons.clock),
                 title: Text(l10n.bookingEndTime),
                 subtitle: Text(_endTime != null ? fmt.format(_endTime!) : l10n.notSet),
                 onTap: () => _pickDateTime(false),
@@ -160,19 +161,14 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
               const SizedBox(height: 16),
               TextFormField(
                 controller: _titleController,
-                decoration: InputDecoration(
-                  labelText: l10n.bookingTitleOptional,
-                  border: const OutlineInputBorder(),
-                ),
+                decoration: InputDecoration(labelText: l10n.bookingTitleOptional),
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
+                icon: const Icon(PaperIcons.caretDown, size: 16),
                 key: ValueKey('status-$_status'),
                 initialValue: _status,
-                decoration: InputDecoration(
-                  labelText: l10n.bookingStatus,
-                  border: const OutlineInputBorder(),
-                ),
+                decoration: InputDecoration(labelText: l10n.bookingStatus),
                 items: [
                   DropdownMenuItem(value: 'fixed', child: Text(l10n.bookingStatusFixed)),
                   DropdownMenuItem(value: 'maybe', child: Text(l10n.bookingStatusMaybe)),
@@ -182,12 +178,10 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<int>(
+                icon: const Icon(PaperIcons.caretDown, size: 16),
                 key: ValueKey('user-$_userId'),
                 initialValue: _userId,
-                decoration: InputDecoration(
-                  labelText: l10n.user,
-                  border: const OutlineInputBorder(),
-                ),
+                decoration: InputDecoration(labelText: l10n.user),
                 items: memberItems,
                 onChanged: (v) => setState(() => _userId = v),
                 validator: (v) => v == null ? l10n.bookingSelectUser : null,

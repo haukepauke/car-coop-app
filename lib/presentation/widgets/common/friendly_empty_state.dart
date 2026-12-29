@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/paper_icons.dart';
+
 class FriendlyEmptyState extends StatelessWidget {
   const FriendlyEmptyState({
     super.key,
@@ -10,7 +12,7 @@ class FriendlyEmptyState extends StatelessWidget {
     this.onAction,
   });
 
-  final IconData icon;
+  final PaperArt icon;
   final String title;
   final String? message;
   final String? actionLabel;
@@ -22,8 +24,8 @@ class FriendlyEmptyState extends StatelessWidget {
     final scheme = theme.colorScheme;
 
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 360),
           child: Card(
@@ -32,22 +34,7 @@ class FriendlyEmptyState extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    width: 72,
-                    height: 72,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        colors: [
-                          scheme.primaryContainer,
-                          scheme.secondaryContainer,
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                    ),
-                    child: Icon(icon, size: 34, color: scheme.onPrimaryContainer),
-                  ),
+                  icon.image(88),
                   const SizedBox(height: 18),
                   Text(
                     title,
@@ -59,16 +46,14 @@ class FriendlyEmptyState extends StatelessWidget {
                     Text(
                       message!,
                       textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                      ),
+                      style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
                     ),
                   ],
                   if (actionLabel != null && onAction != null) ...[
                     const SizedBox(height: 20),
                     FilledButton.icon(
                       onPressed: onAction,
-                      icon: const Icon(Icons.add_circle_outline),
+                      icon: const Icon(PaperIcons.circlePlus),
                       label: Text(actionLabel!),
                     ),
                   ],

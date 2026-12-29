@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/paper_icons.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/car_handbook_provider.dart';
 import '../../../providers/car_provider.dart';
@@ -22,12 +23,12 @@ class MainShell extends ConsumerWidget {
   ];
 
   static const _tabIcons = [
-    Icons.route_outlined,
-    Icons.receipt_long_outlined,
-    Icons.local_parking_outlined,
-    Icons.forum_outlined,
-    Icons.payments_outlined,
-    Icons.calendar_month_outlined,
+    PaperArt.trip,
+    PaperArt.receipt,
+    PaperArt.parking,
+    PaperArt.megaphone,
+    PaperArt.wallet,
+    PaperArt.calendar,
   ];
 
   int _currentIndex(BuildContext context) {
@@ -67,35 +68,39 @@ class MainShell extends ConsumerWidget {
         actions: [
           IconButton(
             icon: Icon(
-              Icons.bolt_outlined,
-              color: quickActionsEnabled
-                  ? null
-                  : Theme.of(context).colorScheme.onSurfaceVariant,
+              PaperIcons.bolt,
+              color: quickActionsEnabled ? null : Theme.of(context).colorScheme.onSurfaceVariant,
             ),
             tooltip: l10n.quickActionsTitle,
             onPressed: () => context.go('/quick-actions'),
           ),
           if (hasHandbook)
             IconButton(
-              icon: const Icon(Icons.menu_book_outlined),
+              icon: const Icon(PaperIcons.bookOpen),
               tooltip: l10n.handbookTitle,
               onPressed: () => context.go('/handbook'),
             ),
           IconButton(
-            icon: const Icon(Icons.settings_outlined),
+            tooltip: l10n.settings,
+            icon: const Icon(PaperIcons.gear),
             onPressed: () => context.push('/settings'),
           ),
         ],
       ),
       body: child,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: currentIndex,
-        onDestinationSelected: (index) => context.go(_tabPaths[index]),
-        destinations: List.generate(
-          _tabPaths.length,
-          (i) => NavigationDestination(
-            icon: Icon(_tabIcons[i]),
-            label: tabLabels[i],
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border(top: BorderSide(width: 2, color: Theme.of(context).colorScheme.onSurface)),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: NavigationBar(
+            selectedIndex: currentIndex,
+            onDestinationSelected: (index) => context.go(_tabPaths[index]),
+            destinations: List.generate(
+              _tabPaths.length,
+              (i) => NavigationDestination(icon: _tabIcons[i].image(32), label: tabLabels[i]),
+            ),
           ),
         ),
       ),

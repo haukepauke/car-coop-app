@@ -3,8 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/extensions/string_extensions.dart';
 import '../../../core/extensions/exception_extensions.dart';
+import '../../../core/extensions/string_extensions.dart';
+import '../../../core/theme/paper_icons.dart';
 import '../../../data/api/trip_api.dart';
 import '../../../data/models/trip.dart';
 import '../../../l10n/app_localizations.dart';
@@ -14,10 +15,7 @@ import '../../../providers/trip_provider.dart';
 import '../../widgets/common/app_message_dialog.dart';
 
 class TripFormPreset {
-  const TripFormPreset({
-    this.type,
-    this.comment,
-  });
+  const TripFormPreset({this.type, this.comment});
 
   final String? type;
   final String? comment;
@@ -101,8 +99,7 @@ class _TripFormScreenState extends ConsumerState<TripFormScreen> {
       final trips = collection.members;
       if (mounted) {
         final last = trips.isNotEmpty ? trips.first : null;
-        final startMileage =
-            last?.endMileage ?? ref.read(selectedCarProvider)?.mileage;
+        final startMileage = last?.endMileage ?? ref.read(selectedCarProvider)?.mileage;
         setState(() {
           if (startMileage != null) {
             _startMileageController.text = startMileage.toString();
@@ -126,8 +123,7 @@ class _TripFormScreenState extends ConsumerState<TripFormScreen> {
     if (carId != null) {
       try {
         final collection = await ref.read(tripsProvider(carId).future);
-        final latestId =
-            collection.members.isNotEmpty ? collection.members.first.id : null;
+        final latestId = collection.members.isNotEmpty ? collection.members.first.id : null;
         endReadOnly = latestId != widget.tripId;
       } catch (_) {
         endReadOnly = false;
@@ -160,8 +156,7 @@ class _TripFormScreenState extends ConsumerState<TripFormScreen> {
       initialTime: TimeOfDay.fromDateTime(initial),
     );
     if (time == null) return;
-    final dt =
-        DateTime(date.year, date.month, date.day, time.hour, time.minute);
+    final dt = DateTime(date.year, date.month, date.day, time.hour, time.minute);
     setState(() => isStart ? _startTime = dt : _endTime = dt);
   }
 
@@ -258,8 +253,7 @@ class _TripFormScreenState extends ConsumerState<TripFormScreen> {
       final previousTrip = _findPreviousTripByMileage(trips, startMileage);
       final previousTripEnd = previousTrip?.endTime;
       if (previousTripEnd != null &&
-          DateUtils.dateOnly(_startTime!)
-              .isBefore(DateUtils.dateOnly(previousTripEnd))) {
+          DateUtils.dateOnly(_startTime!).isBefore(DateUtils.dateOnly(previousTripEnd))) {
         final locale = Localizations.localeOf(context).toString();
         await showAppMessageDialog(
           context,
@@ -283,8 +277,7 @@ class _TripFormScreenState extends ConsumerState<TripFormScreen> {
         'type': _type,
         'startMileage': startMileage,
         'endMileage': endMileage,
-        if (_commentController.text.isNotEmpty)
-          'comment': _commentController.text,
+        if (_commentController.text.isNotEmpty) 'comment': _commentController.text,
         'users': _selectedUserIds.map((id) => toIri('users', id)).toList(),
       };
       if (_isEditing) {
@@ -337,11 +330,7 @@ class _TripFormScreenState extends ConsumerState<TripFormScreen> {
                 controller: _startMileageController,
                 keyboardType: TextInputType.number,
                 readOnly: true,
-                decoration: InputDecoration(
-                  labelText: l10n.tripStartMileage,
-                  border: const OutlineInputBorder(),
-                  filled: true,
-                ),
+                decoration: InputDecoration(labelText: l10n.tripStartMileage, filled: true),
                 validator: (v) {
                   if (v == null || v.isEmpty || int.tryParse(v) == null) {
                     return l10n.enterWholeNumber;
@@ -356,21 +345,16 @@ class _TripFormScreenState extends ConsumerState<TripFormScreen> {
                 readOnly: _endMileageReadOnly,
                 decoration: InputDecoration(
                   labelText: l10n.tripEndMileage,
-                  border: const OutlineInputBorder(),
                   filled: _endMileageReadOnly,
-                  helperText:
-                      _endMileageReadOnly ? l10n.tripEndMileageLocked : null,
+                  helperText: _endMileageReadOnly ? l10n.tripEndMileageLocked : null,
                 ),
                 validator: (v) {
                   if (v == null || v.isEmpty || int.tryParse(v) == null) {
                     return l10n.enterWholeNumber;
                   }
                   final endMileage = int.tryParse(v);
-                  final startMileage =
-                      int.tryParse(_startMileageController.text);
-                  if (endMileage != null &&
-                      startMileage != null &&
-                      endMileage <= startMileage) {
+                  final startMileage = int.tryParse(_startMileageController.text);
+                  if (endMileage != null && startMileage != null && endMileage <= startMileage) {
                     return l10n.tripEndMileageMustExceedStart;
                   }
                   return null;
@@ -378,48 +362,33 @@ class _TripFormScreenState extends ConsumerState<TripFormScreen> {
               ),
               const SizedBox(height: 16),
               ListTile(
-                leading: const Icon(Icons.schedule),
+                leading: const Icon(PaperIcons.clock),
                 title: Text(l10n.tripStartTime),
-                subtitle: Text(
-                  _startTime != null ? fmt.format(_startTime!) : l10n.notSet,
-                ),
+                subtitle: Text(_startTime != null ? fmt.format(_startTime!) : l10n.notSet),
                 onTap: _endMileageReadOnly ? null : () => _pickDateTime(true),
                 enabled: !_endMileageReadOnly,
-                tileColor:
-                    Theme.of(context).colorScheme.surfaceContainerHighest,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
+                tileColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
               const SizedBox(height: 8),
               ListTile(
-                leading: const Icon(Icons.schedule_outlined),
+                leading: const Icon(PaperIcons.clock),
                 title: Text(l10n.tripEndTime),
-                subtitle: Text(
-                  _endTime != null ? fmt.format(_endTime!) : l10n.notSet,
-                ),
+                subtitle: Text(_endTime != null ? fmt.format(_endTime!) : l10n.notSet),
                 onTap: _endMileageReadOnly ? null : () => _pickDateTime(false),
                 enabled: !_endMileageReadOnly,
-                tileColor:
-                    Theme.of(context).colorScheme.surfaceContainerHighest,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
+                tileColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
+                icon: const Icon(PaperIcons.caretDown, size: 16),
                 key: ValueKey('type-$_type'),
                 initialValue: _type,
-                decoration: InputDecoration(
-                  labelText: l10n.tripType,
-                  border: const OutlineInputBorder(),
-                ),
+                decoration: InputDecoration(labelText: l10n.tripType),
                 items: Trip.types
                     .map(
-                      (type) => DropdownMenuItem(
-                        value: type,
-                        child: Text(_typeLabel(l10n, type)),
-                      ),
+                      (type) => DropdownMenuItem(value: type, child: Text(_typeLabel(l10n, type))),
                     )
                     .toList(),
                 onChanged: (v) => setState(() => _type = v!),
@@ -427,18 +396,12 @@ class _TripFormScreenState extends ConsumerState<TripFormScreen> {
               const SizedBox(height: 16),
               TextFormField(
                 controller: _commentController,
-                decoration: InputDecoration(
-                  labelText: l10n.tripComment,
-                  border: const OutlineInputBorder(),
-                ),
+                decoration: InputDecoration(labelText: l10n.tripComment),
                 maxLines: 3,
               ),
               if (members.isNotEmpty) ...[
                 const SizedBox(height: 16),
-                Text(
-                  l10n.tripUsers,
-                  style: const TextStyle(fontSize: 12, color: Colors.grey),
-                ),
+                Text(l10n.tripUsers, style: Theme.of(context).textTheme.bodySmall),
                 const SizedBox(height: 4),
                 ...members.map(
                   (m) => CheckboxListTile(
@@ -449,8 +412,7 @@ class _TripFormScreenState extends ConsumerState<TripFormScreen> {
                       if (checked == true) {
                         _selectedUserIds = {..._selectedUserIds, m.id};
                       } else {
-                        _selectedUserIds =
-                            _selectedUserIds.where((id) => id != m.id).toSet();
+                        _selectedUserIds = _selectedUserIds.where((id) => id != m.id).toSet();
                       }
                     }),
                   ),

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/theme/paper_icons.dart';
 import '../../../data/api/expense_api.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/car_provider.dart';
@@ -31,7 +32,7 @@ class ExpensesScreen extends ConsumerWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          PageHeader(icon: Icons.receipt_long_outlined, title: l10n.expensesTitle),
+          PageHeader(icon: PaperArt.receipt, title: l10n.expensesTitle),
           Expanded(
             child: AsyncValueWidget(
               value: expensesAsync,
@@ -39,7 +40,7 @@ class ExpensesScreen extends ConsumerWidget {
                 final expenses = collection.members;
                 if (expenses.isEmpty) {
                   return FriendlyEmptyState(
-                    icon: Icons.receipt_long_outlined,
+                    icon: PaperArt.pigeonSleeping,
                     title: l10n.noExpenses,
                     actionLabel: l10n.newExpense,
                     onAction: () => context.push('/expenses/new'),
@@ -50,27 +51,30 @@ class ExpensesScreen extends ConsumerWidget {
                   itemCount: expenses.length,
                   itemBuilder: (context, index) {
                     final e = expenses[index];
-                    return ListTile(
-                      title: Text('${e.name ?? e.category} · ${currencyFmt.format(e.amount)}'),
-                      subtitle: Text(
-                        '${dateFmt.format(e.date)} ${l10n.commonBy} ${e.user?.name ?? 'Unknown'}',
+                    return Card(
+                      margin: const EdgeInsets.fromLTRB(12, 4, 16, 8),
+                      child: ListTile(
+                        title: Text('${e.name ?? e.category} · ${currencyFmt.format(e.amount)}'),
+                        subtitle: Text(
+                          '${dateFmt.format(e.date)} ${l10n.commonBy} ${e.user?.name ?? 'Unknown'}',
+                        ),
+                        trailing: IconButton(
+                          icon: const Icon(PaperIcons.penToSquare),
+                          onPressed: () => context.push('/expenses/${e.id}/edit'),
+                        ),
+                        onLongPress: () async {
+                          final confirmed = await showConfirmDialog(
+                            context,
+                            title: l10n.deleteExpense,
+                            message: l10n.deleteExpenseConfirm,
+                            confirmLabel: l10n.delete,
+                          );
+                          if (confirmed) {
+                            await ref.read(expenseApiProvider).deleteExpense(e.id);
+                            ref.invalidate(expensesProvider(carId));
+                          }
+                        },
                       ),
-                      trailing: IconButton(
-                        icon: const Icon(Icons.edit_outlined),
-                        onPressed: () => context.push('/expenses/${e.id}/edit'),
-                      ),
-                      onLongPress: () async {
-                        final confirmed = await showConfirmDialog(
-                          context,
-                          title: l10n.deleteExpense,
-                          message: l10n.deleteExpenseConfirm,
-                          confirmLabel: l10n.delete,
-                        );
-                        if (confirmed) {
-                          await ref.read(expenseApiProvider).deleteExpense(e.id);
-                          ref.invalidate(expensesProvider(carId));
-                        }
-                      },
                     );
                   },
                 );
@@ -81,7 +85,7 @@ class ExpensesScreen extends ConsumerWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => context.push('/expenses/new'),
-        child: const Icon(Icons.add),
+        child: const Icon(PaperIcons.plus),
       ),
     );
   }

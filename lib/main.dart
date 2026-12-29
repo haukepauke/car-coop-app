@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -11,6 +13,12 @@ import 'providers/settings_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    for (final family in ['OpenSans', 'Fraunces', 'FontAwesome']) {
+      final license = await rootBundle.loadString('assets/fonts/$family-OFL.txt');
+      yield LicenseEntryWithLineBreaks([family], license);
+    }
+  });
   final prefs = await SharedPreferences.getInstance();
 
   runApp(

@@ -3,13 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/extensions/exception_extensions.dart';
 import '../../../core/extensions/string_extensions.dart';
-import '../../../core/extensions/exception_extensions.dart'; 
+import '../../../core/theme/paper_icons.dart';
 import '../../../data/api/expense_api.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/auth_provider.dart';
-import '../../../providers/expense_provider.dart';
 import '../../../providers/car_provider.dart';
+import '../../../providers/expense_provider.dart';
 import '../../widgets/common/app_message_dialog.dart';
 
 const _types = ['fuel', 'charging', 'service', 'other'];
@@ -155,7 +156,7 @@ class _ExpenseFormScreenState extends ConsumerState<ExpenseFormScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ListTile(
-                leading: const Icon(Icons.calendar_today),
+                leading: const Icon(PaperIcons.calendarDay),
                 title: Text(l10n.date),
                 subtitle: Text(dateFmt.format(_date)),
                 onTap: _pickDate,
@@ -164,47 +165,32 @@ class _ExpenseFormScreenState extends ConsumerState<ExpenseFormScreen> {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
+                icon: const Icon(PaperIcons.caretDown, size: 16),
                 key: ValueKey('type-$_type'),
                 initialValue: _type,
-                decoration: InputDecoration(
-                  labelText: l10n.tripType,
-                  border: const OutlineInputBorder(),
-                ),
+                decoration: InputDecoration(labelText: l10n.tripType),
                 items: _types
-                    .map((t) => DropdownMenuItem(
-                          value: t,
-                          child: Text(_typeLabel(l10n, t)),
-                        ),)
+                    .map((t) => DropdownMenuItem(value: t, child: Text(_typeLabel(l10n, t))))
                     .toList(),
                 onChanged: (v) => setState(() => _type = v!),
               ),
               const SizedBox(height: 16),
               TextFormField(
                 controller: _nameController,
-                decoration: InputDecoration(
-                  labelText: l10n.expenseName,
-                  border: const OutlineInputBorder(),
-                ),
-                validator: (v) =>
-                    (v == null || v.isEmpty) ? l10n.expenseNameRequired : null,
+                decoration: InputDecoration(labelText: l10n.expenseName),
+                validator: (v) => (v == null || v.isEmpty) ? l10n.expenseNameRequired : null,
               ),
               const SizedBox(height: 16),
               TextFormField(
                 controller: _commentController,
-                decoration: InputDecoration(
-                  labelText: l10n.tripComment,
-                  border: const OutlineInputBorder(),
-                ),
+                decoration: InputDecoration(labelText: l10n.tripComment),
                 maxLines: 3,
               ),
               const SizedBox(height: 16),
               TextFormField(
                 controller: _amountController,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(
-                  labelText: l10n.expenseAmount,
-                  border: const OutlineInputBorder(),
-                ),
+                decoration: InputDecoration(labelText: l10n.expenseAmount),
                 validator: (v) {
                   if (v == null || v.isEmpty) return l10n.amountRequired;
                   if (double.tryParse(v) == null) return l10n.enterValidNumber;
@@ -213,12 +199,10 @@ class _ExpenseFormScreenState extends ConsumerState<ExpenseFormScreen> {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<int>(
+                icon: const Icon(PaperIcons.caretDown, size: 16),
                 key: ValueKey('user-$_userId'),
                 initialValue: _userId,
-                decoration: InputDecoration(
-                  labelText: l10n.user,
-                  border: const OutlineInputBorder(),
-                ),
+                decoration: InputDecoration(labelText: l10n.user),
                 items: memberItems,
                 onChanged: (v) => setState(() => _userId = v),
                 validator: (v) => v == null ? l10n.selectUser : null,

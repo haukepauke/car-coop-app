@@ -4,10 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/extensions/exception_extensions.dart';
+import '../../../core/theme/paper_icons.dart';
 import '../../../data/models/car.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/car_provider.dart';
-import '../../../core/extensions/exception_extensions.dart';
 import '../../../providers/settings_provider.dart';
 import '../../widgets/common/user_avatar.dart';
 
@@ -28,14 +29,11 @@ class CarSelectionScreen extends ConsumerWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.error_outline, size: 48),
+              const Icon(PaperIcons.circleExclamation, size: 48),
               const SizedBox(height: 16),
               Text(error.toLocalizedMessage(context)),
               const SizedBox(height: 16),
-              FilledButton(
-                onPressed: () => ref.invalidate(carsProvider),
-                child: Text(l10n.retry),
-              ),
+              FilledButton(onPressed: () => ref.invalidate(carsProvider), child: Text(l10n.retry)),
             ],
           ),
         ),
@@ -50,7 +48,7 @@ class CarSelectionScreen extends ConsumerWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.directions_car_outlined, size: 64),
+                    PaperArt.tuktuk.image(88),
                     const SizedBox(height: 16),
                     Text(
                       l10n.noCarMember,
@@ -59,7 +57,7 @@ class CarSelectionScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 24),
                     FilledButton.icon(
-                      icon: const Icon(Icons.open_in_browser),
+                      icon: const Icon(PaperIcons.arrowUpRightFromSquare),
                       label: Text(l10n.goToWebsite),
                       onPressed: () => launchUrl(
                         Uri.parse('https://app.car-coop.net/'),
@@ -85,10 +83,10 @@ class CarSelectionScreen extends ConsumerWidget {
 
           // 2+ cars → show the list.
           return ListView.separated(
-            padding: const EdgeInsets.symmetric(vertical: 8),
+            padding: const EdgeInsets.all(14),
             itemCount: cars.length,
-            separatorBuilder: (_, _) => const Divider(height: 1),
-            itemBuilder: (context, index) => _CarTile(car: cars[index]),
+            separatorBuilder: (_, _) => const SizedBox(height: 10),
+            itemBuilder: (context, index) => Card(child: _CarTile(car: cars[index])),
           );
         },
       ),
@@ -127,15 +125,14 @@ class _CarTile extends ConsumerWidget {
                 height: 56,
                 fit: BoxFit.cover,
                 placeholder: (_, _) => const CircularProgressIndicator(strokeWidth: 2),
-                errorWidget: (_, _, _) =>
-                    Icon(Icons.directions_car, color: _carColor(context), size: 28),
+                errorWidget: (_, _, _) => PaperArt.tuktuk.image(46),
               ),
             ),
           )
         : CircleAvatar(
             radius: 28,
             backgroundColor: _carColor(context).withAlpha(30),
-            child: Icon(Icons.directions_car, color: _carColor(context), size: 28),
+            child: PaperArt.tuktuk.image(46),
           );
 
     return ListTile(
@@ -155,7 +152,7 @@ class _CarTile extends ConsumerWidget {
           ],
         ],
       ),
-      trailing: const Icon(Icons.chevron_right),
+      trailing: const Icon(PaperIcons.chevronRight),
       onTap: () async {
         await selectCar(ref, car.id);
         if (context.mounted) {

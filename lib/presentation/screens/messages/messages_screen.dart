@@ -1,21 +1,22 @@
-import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/extensions/string_extensions.dart';
 import '../../../core/extensions/exception_extensions.dart';
+import '../../../core/extensions/string_extensions.dart';
+import '../../../core/theme/paper_icons.dart';
 import '../../../data/api/message_api.dart';
 import '../../../data/models/message.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/car_provider.dart';
 import '../../../providers/message_provider.dart';
 import '../../../providers/settings_provider.dart';
+import '../../widgets/common/friendly_empty_state.dart';
 import '../../widgets/common/page_header.dart';
 import '../../widgets/common/user_avatar.dart';
-import '../../widgets/common/friendly_empty_state.dart';
 
 class MessagesScreen extends ConsumerStatefulWidget {
   const MessagesScreen({super.key});
@@ -59,17 +60,18 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
     if (carId == null) return;
 
     if (page == 1) {
-      setState(() { _initialLoading = true; _error = null; });
+      setState(() {
+        _initialLoading = true;
+        _error = null;
+      });
     } else {
       setState(() => _loadingMore = true);
     }
 
     try {
-      final result = await ref.read(messageApiProvider).getMessages(
-        carIri: toIri('cars', carId),
-        page: page,
-        itemsPerPage: _pageSize,
-      );
+      final result = await ref
+          .read(messageApiProvider)
+          .getMessages(carIri: toIri('cars', carId), page: page, itemsPerPage: _pageSize);
       setState(() {
         if (page == 1) _messages.clear();
         _messages.addAll(result.members);
@@ -79,7 +81,10 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
     } catch (e) {
       setState(() => _error = e.toLocalizedMessage(context));
     } finally {
-      setState(() { _initialLoading = false; _loadingMore = false; });
+      setState(() {
+        _initialLoading = false;
+        _loadingMore = false;
+      });
     }
   }
 
@@ -103,13 +108,13 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          PageHeader(icon: Icons.forum_outlined, title: l10n.messagesTitle),
+          PageHeader(icon: PaperArt.megaphone, title: l10n.messagesTitle),
           Expanded(child: _buildBody(apiUrl, dateFmt, l10n)),
         ],
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => context.push('/messages/new'),
-        child: const Icon(Icons.edit_outlined),
+        child: const Icon(PaperIcons.penToSquare),
       ),
     );
   }
@@ -130,7 +135,7 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
     }
     if (_messages.isEmpty) {
       return FriendlyEmptyState(
-        icon: Icons.forum_outlined,
+        icon: PaperArt.pigeonEnvelope,
         title: l10n.noMessages,
         actionLabel: l10n.newMessage,
         onAction: () => context.push('/messages/new'),
@@ -176,10 +181,8 @@ class _MessageCard extends StatelessWidget {
     final imageUrl = '$apiUrl/uploads/messages/$photoPath';
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => _MessagePhotoViewer(
-          imageUrl: imageUrl,
-          heroTag: 'message-photo-${m.id}-$index',
-        ),
+        builder: (_) =>
+            _MessagePhotoViewer(imageUrl: imageUrl, heroTag: 'message-photo-${m.id}-$index'),
       ),
     );
   }
@@ -188,7 +191,12 @@ class _MessageCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      color: m.isSticky ? Theme.of(context).colorScheme.secondaryContainer : null,
+      color: m.isSticky
+          ? Color.alphaBlend(
+              Theme.of(context).colorScheme.tertiaryContainer.withAlpha(75),
+              Theme.of(context).colorScheme.surface,
+            )
+          : null,
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
@@ -197,12 +205,14 @@ class _MessageCard extends StatelessWidget {
             Row(
               children: [
                 if (m.isSticky) ...[
-                  Icon(Icons.push_pin, size: 14,
-                      color: Theme.of(context).colorScheme.secondary,),
+                  Icon(
+                    PaperIcons.thumbtack,
+                    size: 14,
+                    color: Theme.of(context).colorScheme.secondary,
+                  ),
                   const SizedBox(width: 4),
                 ],
-                if (m.author != null)
-                  UserAvatar(user: m.author!, radius: 16, apiUrl: apiUrl),
+                if (m.author != null) UserAvatar(user: m.author!, radius: 16, apiUrl: apiUrl),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -210,10 +220,7 @@ class _MessageCard extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
-                Text(
-                  dateFmt.format(m.createdAt),
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
+                Text(dateFmt.format(m.createdAt), style: Theme.of(context).textTheme.bodySmall),
               ],
             ),
             const SizedBox(height: 8),
@@ -249,7 +256,7 @@ class _MessageCard extends StatelessWidget {
                               child: SizedBox(
                                 width: 80,
                                 height: 80,
-                                child: Icon(Icons.broken_image_outlined),
+                                child: Icon(PaperIcons.fileCircleXmark),
                               ),
                             ),
                           ),
@@ -268,10 +275,7 @@ class _MessageCard extends StatelessWidget {
 }
 
 class _MessagePhotoViewer extends StatelessWidget {
-  const _MessagePhotoViewer({
-    required this.imageUrl,
-    required this.heroTag,
-  });
+  const _MessagePhotoViewer({required this.imageUrl, required this.heroTag});
 
   final String imageUrl;
   final String heroTag;
@@ -280,10 +284,7 @@ class _MessagePhotoViewer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-      ),
+      appBar: AppBar(backgroundColor: Colors.black, foregroundColor: Colors.white),
       body: Center(
         child: Hero(
           tag: heroTag,
@@ -296,7 +297,7 @@ class _MessagePhotoViewer extends StatelessWidget {
               placeholder: (_, _) =>
                   const Center(child: CircularProgressIndicator(color: Colors.white)),
               errorWidget: (_, _, _) =>
-                  const Icon(Icons.broken_image_outlined, color: Colors.white, size: 48),
+                  const Icon(PaperIcons.fileCircleXmark, color: Colors.white, size: 48),
             ),
           ),
         ),
