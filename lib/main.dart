@@ -8,10 +8,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
+import 'presentation/widgets/paper_splash.dart';
 import 'providers/locale_provider.dart';
 import 'providers/settings_provider.dart';
 
-void main() async {
+void main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(() async* {
     for (final family in ['OpenSans', 'Fraunces', 'FontAwesome']) {
@@ -23,16 +24,16 @@ void main() async {
 
   runApp(
     ProviderScope(
-      overrides: [
-        sharedPreferencesProvider.overrideWithValue(prefs),
-      ],
-      child: const CarCoopApp(),
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+      child: CarCoopApp(launch: LaunchArt.values.asNameMap()[args.firstOrNull]),
     ),
   );
 }
 
 class CarCoopApp extends ConsumerWidget {
-  const CarCoopApp({super.key});
+  const CarCoopApp({super.key, this.launch});
+
+  final LaunchArt? launch;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -53,6 +54,7 @@ class CarCoopApp extends ConsumerWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
+      builder: (context, child) => PaperLaunch(launch: launch, child: child!),
       routerConfig: router,
     );
   }

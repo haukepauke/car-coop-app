@@ -13,6 +13,7 @@ import '../../../providers/car_provider.dart';
 import '../../../providers/parking_provider.dart';
 import '../../widgets/common/async_value_widget.dart';
 import '../../widgets/common/app_message_dialog.dart';
+import '../../widgets/common/car_avatar.dart';
 import '../../widgets/common/page_header.dart';
 
 class ParkingScreen extends ConsumerStatefulWidget {
@@ -115,13 +116,11 @@ class _ParkingScreenState extends ConsumerState<ParkingScreen> {
                     : [
                         Marker(
                           point: LatLng(last.latitude, last.longitude),
-                          width: 40,
-                          height: 40,
-                          child: Icon(
-                            PaperIcons.locationDot,
-                            color: Theme.of(context).colorScheme.error,
-                            size: 40,
-                          ),
+                          width: 52,
+                          height: 60,
+                          alignment: Alignment.topCenter,
+                          rotate: true,
+                          child: const _ParkedCarPin(),
                         ),
                       ];
 
@@ -194,6 +193,30 @@ class _ParkingScreenState extends ConsumerState<ParkingScreen> {
   void dispose() {
     _mapController.dispose();
     super.dispose();
+  }
+}
+
+class _ParkedCarPin extends ConsumerWidget {
+  const _ParkedCarPin();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final scheme = Theme.of(context).colorScheme;
+    return Stack(
+      alignment: Alignment.topCenter,
+      children: [
+        Positioned(bottom: 0, child: Icon(PaperIcons.locationDot, color: scheme.error, size: 40)),
+        CircleAvatar(
+          radius: 25,
+          backgroundColor: scheme.error,
+          child: CircleAvatar(
+            radius: 22,
+            backgroundColor: scheme.surface,
+            child: CarAvatar(car: ref.watch(selectedCarProvider), size: 40),
+          ),
+        ),
+      ],
+    );
   }
 }
 

@@ -68,8 +68,20 @@ void main() {
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
           authProvider.overrideWith(_SignedIn.new),
-          selectedCarProvider.overrideWithValue(
-            const Car(id: 1, name: 'Panda', licensePlate: 'B CC 2026', mileage: 28410),
+          carsProvider.overrideWith(
+            (_) async => const ApiCollection<Car>(
+              members: [
+                Car(
+                  id: 1,
+                  name: 'Panda',
+                  licensePlate: 'B CC 2026',
+                  mileage: 28410,
+                  avatar: 'camper',
+                ),
+                Car(id: 2, name: 'Bus', avatar: 'pickup'),
+              ],
+              totalItems: 2,
+            ),
           ),
           carHandbookProvider(1).overrideWith(
             (_) async => CarHandbook(
@@ -90,7 +102,10 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(container: container, child: const CarCoopApp()),
       );
+      await tester.pump(const Duration(seconds: 5));
       await tester.pumpAndSettle();
+      final camper = find.image(const AssetImage('assets/paper/avatar-camper.png'));
+      expect(camper, findsOneWidget);
       expect(find.text('Panda'), findsOneWidget);
       final theme = Theme.of(tester.element(find.text('Panda')));
       expect(theme.scaffoldBackgroundColor, dark ? AppTheme.ink : AppTheme.paper);
@@ -100,10 +115,19 @@ void main() {
       final router = container.read(appRouterProvider);
       router.go('/trips');
       await tester.pumpAndSettle();
+      expect(camper, findsOneWidget);
       expect(find.byType(NavigationDestination), findsNWidgets(6));
       await tester.tap(find.byType(NavigationDestination).last);
       await tester.pumpAndSettle();
       expect(find.byIcon(PaperIcons.chevronLeft), findsOneWidget);
+      expect(camper, findsOneWidget);
+      router.go('/settings');
+      await tester.pumpAndSettle();
+      expect(camper, findsOneWidget);
+      router.go('/cars');
+      await tester.pumpAndSettle();
+      expect(camper, findsOneWidget);
+      expect(find.image(const AssetImage('assets/paper/avatar-pickup.png')), findsOneWidget);
     });
   }
 }

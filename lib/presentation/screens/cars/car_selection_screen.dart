@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +9,7 @@ import '../../../data/models/car.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/car_provider.dart';
 import '../../../providers/settings_provider.dart';
+import '../../widgets/common/car_avatar.dart';
 import '../../widgets/common/user_avatar.dart';
 
 class CarSelectionScreen extends ConsumerWidget {
@@ -110,30 +110,12 @@ class _CarTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final apiUrl = ref.watch(apiUrlProvider) ?? '';
     final quickActionsEnabled = ref.watch(quickActionsEnabledProvider);
-    final picturePath = car.profilePicturePath;
-
-    final leading = picturePath != null && picturePath.isNotEmpty
-        ? CircleAvatar(
-            radius: 28,
-            backgroundColor: _carColor(context).withAlpha(30),
-            child: ClipOval(
-              child: CachedNetworkImage(
-                imageUrl: '$apiUrl/uploads/cars/$picturePath',
-                width: 56,
-                height: 56,
-                fit: BoxFit.cover,
-                placeholder: (_, _) => const CircularProgressIndicator(strokeWidth: 2),
-                errorWidget: (_, _, _) => PaperArt.tuktuk.image(46),
-              ),
-            ),
-          )
-        : CircleAvatar(
-            radius: 28,
-            backgroundColor: _carColor(context).withAlpha(30),
-            child: PaperArt.tuktuk.image(46),
-          );
+    final leading = CircleAvatar(
+      radius: 28,
+      backgroundColor: _carColor(context).withAlpha(30),
+      child: CarAvatar(car: car, size: 56),
+    );
 
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

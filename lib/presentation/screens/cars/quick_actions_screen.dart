@@ -1,13 +1,14 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/extensions/exception_extensions.dart';
 import '../../../core/theme/paper_icons.dart';
+import '../../../data/models/car.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/car_handbook_provider.dart';
 import '../../../providers/car_provider.dart';
-import '../../../providers/settings_provider.dart';
+import '../../widgets/common/car_avatar.dart';
 import '../../widgets/common/app_message_dialog.dart';
 import '../trips/trip_form_screen.dart';
 
@@ -40,7 +41,6 @@ class _QuickActionsScreenState extends ConsumerState<QuickActionsScreen> {
       data: (handbook) => handbook != null,
       orElse: () => false,
     );
-    final apiUrl = ref.watch(apiUrlProvider) ?? '';
 
     return Scaffold(
       appBar: AppBar(
@@ -117,31 +117,30 @@ class _QuickActionsScreenState extends ConsumerState<QuickActionsScreen> {
           duration: const Duration(milliseconds: 300),
           child: _isCheckingMileage
               ? _buildMileageCheck(car?.mileage ?? 0, l10n)
-              : _buildActionsList(
-                  l10n,
-                  car?.name,
-                  car?.licensePlate,
-                  car?.mileage,
-                  car?.milageUnit,
-                  apiUrl,
-                  car?.profilePicturePath,
-                  hasHandbook,
+              : RefreshIndicator(
+                  onRefresh: () async {
+                    try {
+                      ref.invalidate(carsProvider);
+                      await ref.read(carsProvider.future);
+                    } catch (error) {
+                      if (!context.mounted) return;
+                      await showAppMessageDialog(
+                        context,
+                        message: error.toLocalizedMessage(context),
+                        type: AppMessageType.error,
+                      );
+                    }
+                  },
+                  child: _buildActionsList(l10n, car, hasHandbook),
                 ),
         ),
       ),
     );
   }
 
-  Widget _buildActionsList(
-    AppLocalizations l10n,
-    String? carName,
-    String? licensePlate,
-    int? mileage,
-    String? mileageUnit,
-    String apiUrl,
-    String? picturePath,
-    bool hasHandbook,
-  ) {
+  Widget _buildActionsList(AppLocalizations l10n, Car? car, bool hasHandbook) {
+    final licensePlate = car?.licensePlate;
+    final mileage = car?.mileage;
     final scheme = Theme.of(context).colorScheme;
 
     final actions = [
@@ -179,6 +178,7 @@ class _QuickActionsScreenState extends ConsumerState<QuickActionsScreen> {
     ];
     return ListView(
       key: const ValueKey('actions_list'),
+      physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.only(bottom: 16),
       children: [
         Card(
@@ -187,26 +187,14 @@ class _QuickActionsScreenState extends ConsumerState<QuickActionsScreen> {
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                if (picturePath != null && picturePath.isNotEmpty)
-                  ClipOval(
-                    child: CachedNetworkImage(
-                      imageUrl: '$apiUrl/uploads/cars/$picturePath',
-                      width: 68,
-                      height: 68,
-                      fit: BoxFit.cover,
-                      placeholder: (_, _) => const Center(child: CircularProgressIndicator()),
-                      errorWidget: (_, _, _) => PaperArt.tuktuk.image(64),
-                    ),
-                  )
-                else
-                  PaperArt.tuktuk.image(68),
+                CarAvatar(car: car, size: 68),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        carName ?? l10n.quickActionsTitle,
+                        car?.name ?? l10n.quickActionsTitle,
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
                       if (licensePlate != null && licensePlate.isNotEmpty)
@@ -216,7 +204,7 @@ class _QuickActionsScreenState extends ConsumerState<QuickActionsScreen> {
                           children: [
                             PaperArt.speedometer.image(24),
                             const SizedBox(width: 6),
-                            Flexible(child: Text('$mileage ${mileageUnit ?? 'km'}')),
+                            Flexible(child: Text('$mileage ${car?.milageUnit ?? 'km'}')),
                           ],
                         ),
                     ],

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:car_coop_app/data/models/api_collection.dart';
+import 'package:car_coop_app/data/models/car.dart';
 import 'package:car_coop_app/data/models/parking_location.dart';
 import 'package:car_coop_app/l10n/app_localizations.dart';
 import 'package:car_coop_app/presentation/screens/parking/parking_screen.dart';
@@ -27,6 +28,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          selectedCarProvider.overrideWithValue(const Car(id: 1, avatar: 'wagon')),
           selectedCarIdProvider.overrideWith((ref) => 1),
           parkingLocationsProvider(1).overrideWith(
             (_) async => ApiCollection(
@@ -46,6 +48,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(find.image(const AssetImage('assets/paper/avatar-wagon.png')), findsOneWidget);
     final layer = tester.widget<TileLayer>(find.byType(TileLayer));
     expect(layer.urlTemplate, 'https://tile.openstreetmap.org/{z}/{x}/{y}.png');
     expect(layer.panBuffer, 0);

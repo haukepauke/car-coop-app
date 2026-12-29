@@ -9,6 +9,7 @@ import '../../../providers/auth_provider.dart';
 import '../../../providers/car_provider.dart';
 import '../../../providers/locale_provider.dart';
 import '../../../providers/settings_provider.dart';
+import '../../widgets/common/car_avatar.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -111,7 +112,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 data: (collection) {
                   if (collection.members.length < 2) return const SizedBox.shrink();
                   return ListTile(
-                    leading: const Icon(PaperIcons.car),
+                    leading: CarAvatar(car: ref.watch(selectedCarProvider), size: 40),
                     title: Text(l10n.settingsSwitchCar),
                     trailing: const Icon(PaperIcons.chevronRight),
                     onTap: () {

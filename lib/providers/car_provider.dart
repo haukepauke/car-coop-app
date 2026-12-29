@@ -44,6 +44,7 @@ final selectedCarProvider = Provider<Car?>((ref) {
   final carId = ref.watch(selectedCarIdProvider);
   final carsAsync = ref.watch(carsProvider);
   return carsAsync.whenOrNull(
+    skipError: true, // Keep the last car if a manual refresh fails.
     data: (collection) => collection.members
         .where((c) => c.id == carId)
         .cast<Car?>()

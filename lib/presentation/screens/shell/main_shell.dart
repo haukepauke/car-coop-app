@@ -7,6 +7,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../providers/car_handbook_provider.dart';
 import '../../../providers/car_provider.dart';
 import '../../../providers/settings_provider.dart';
+import '../../widgets/common/car_avatar.dart';
 
 class MainShell extends ConsumerWidget {
   const MainShell({super.key, required this.child});
@@ -64,7 +65,17 @@ class MainShell extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(selectedCar?.name ?? l10n.appTitle),
+        title: Row(
+          children: [
+            if (selectedCar != null) ...[
+              CarAvatar(car: selectedCar, size: 36),
+              const SizedBox(width: 8),
+            ],
+            Flexible(
+              child: Text(selectedCar?.name ?? l10n.appTitle, overflow: TextOverflow.ellipsis),
+            ),
+          ],
+        ),
         actions: [
           IconButton(
             icon: Icon(

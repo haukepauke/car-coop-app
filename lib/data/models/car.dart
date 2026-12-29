@@ -14,6 +14,7 @@ class Car {
     this.milageUnit,
     this.currency,
     this.profilePicturePath,
+    this.avatar,
     this.members = const [],
   });
 
@@ -27,6 +28,7 @@ class Car {
   final String? milageUnit;
   final String? currency;
   final String? profilePicturePath;
+  final String? avatar;
   final List<UserRef> members;
 
   factory Car.fromJson(Map<String, dynamic> json) => _$CarFromJson(json);

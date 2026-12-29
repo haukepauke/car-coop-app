@@ -1,4 +1,4 @@
-/// Wraps a Hydra collection response with hydra:member and hydra:totalItems.
+/// Supports plain JSON arrays and both forms of API Platform collections.
 class ApiCollection<T> {
   const ApiCollection({
     required this.members,
@@ -19,12 +19,12 @@ class ApiCollection<T> {
       return ApiCollection(members: members, totalItems: members.length);
     }
     final map = json as Map<String, dynamic>;
-    final rawMembers = map['hydra:member'] as List<dynamic>? ?? [];
+    final rawMembers = (map['member'] ?? map['hydra:member']) as List<dynamic>? ?? [];
     return ApiCollection(
       members: rawMembers
           .map((e) => fromJson(e as Map<String, dynamic>))
           .toList(),
-      totalItems: map['hydra:totalItems'] as int? ?? rawMembers.length,
+      totalItems: (map['totalItems'] ?? map['hydra:totalItems']) as int? ?? rawMembers.length,
     );
   }
 }

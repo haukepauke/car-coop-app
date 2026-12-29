@@ -61,24 +61,18 @@ dev_dependencies:
   flutter_launcher_icons: ^0.14.4
 
 flutter_launcher_icons:
-  android: true
+  android: false
   ios: true
   remove_alpha_ios: true
   image_path: "assets/paper/tuktuk.png"
   background_color_ios: "#fff7e7"
-  adaptive_icon_background: "#fff7e7"
-  adaptive_icon_foreground: "assets/paper/tuktuk.png"
 
 flutter_native_splash:
+  android: false
   color: "#fff7e7"
   color_dark: "#271e22"
   image: assets/paper/tuktuk.png
   image_dark: assets/paper/tuktuk.png
-  android_12:
-    color: "#fff7e7"
-    color_dark: "#271e22"
-    image: assets/paper/tuktuk.png
-    image_dark: assets/paper/tuktuk.png
 
 flutter:
   uses-material-design: true
