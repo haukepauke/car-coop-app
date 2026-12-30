@@ -149,6 +149,7 @@ void main() {
               updatedAt: when(-8, 14),
             ),
           ),
+          carBlackoutsProvider(1).overrideWith((_) async => const []),
           bookingsProvider(1).overrideWith(
             (_) async => collection([
               for (final day in [3, 6, 9, 12, 16, 19, 21, 24, 27])

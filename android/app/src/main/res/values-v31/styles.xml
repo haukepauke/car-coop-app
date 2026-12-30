@@ -2,6 +2,6 @@
 <resources>
     <style name="LaunchTheme" parent="BaseLaunchTheme">
         <item name="android:windowSplashScreenBackground">@color/launch_paper</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/launch_postcard</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/launch_berlin</item>
     </style>
 </resources>

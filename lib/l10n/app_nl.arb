@@ -57,6 +57,7 @@
   "bookingEndTime": "Eindtijd",
   "bookingSelectStartEnd": "Selecteer start- en eindtijd",
   "bookingSelectUser": "Selecteer een gebruiker",
+  "carUnavailable": "Auto niet beschikbaar",
   "bookingsCalendar": "Kalender",
   "bookingsList": "Lijst",
   "bookingCreate": "Aanmaken",

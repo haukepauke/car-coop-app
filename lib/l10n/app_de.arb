@@ -57,6 +57,7 @@
   "bookingEndTime": "Endzeit",
   "bookingSelectStartEnd": "Bitte Start- und Endzeit auswählen",
   "bookingSelectUser": "Benutzer auswählen",
+  "carUnavailable": "Auto nicht verfügbar",
   "bookingsCalendar": "Kalender",
   "bookingsList": "Liste",
   "bookingCreate": "Erstellen",

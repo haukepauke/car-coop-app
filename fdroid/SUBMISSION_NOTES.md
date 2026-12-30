@@ -2,18 +2,18 @@
 
 [Published app](https://f-droid.org/packages/net.carcoop.app/) · [F-Droid build metadata](https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/net.carcoop.app.yml)
 
-## Release 1.0.6
+## Release 1.0.7
 
-The release tag is `1.0.6`. The app uses `1.0.6+7` in `pubspec.yaml`.
+The release tag is `1.0.7`. The app uses `1.0.7+8` in `pubspec.yaml`.
 Gradle and F-Droid multiply the build number by 10 and add an architecture suffix.
 
 | ABI | Flutter target | Version code |
 | --- | --- | --- |
-| armeabi-v7a | android-arm | 71 |
-| arm64-v8a | android-arm64 | 72 |
-| x86_64 | android-x64 | 73 |
+| armeabi-v7a | android-arm | 81 |
+| arm64-v8a | android-arm64 | 82 |
+| x86_64 | android-x64 | 83 |
 
-Use Flutter 3.41.6 from `.flutter-version` and Android NDK `28.2.13676358` for all three builds. The JNI dependency requires this newer NDK. Leave the published 1.0.5 build entries unchanged.
+Use Flutter 3.41.6 from `.flutter-version` and Android NDK `28.2.13676358` for all three builds. The JNI dependency requires this newer NDK. Leave the existing 1.0.5 and 1.0.6 build entries unchanged.
 
 ## Local verification
 

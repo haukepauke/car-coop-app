@@ -47,66 +47,33 @@ class _QuickActionsScreenState extends ConsumerState<QuickActionsScreen> {
         title: Text(l10n.quickActionsTitle),
         actions: [
           PopupMenuButton<String>(
-            icon: const Icon(PaperIcons.bars),
-            onSelected: (value) => context.go(value),
+            icon: PaperArt.menu.image(32),
+            onSelected: (path) {
+              if (path == '/settings') {
+                context.push(path);
+              } else {
+                context.go(path);
+              }
+            },
             itemBuilder: (context) => [
-              if (hasHandbook)
+              for (final (path, icon, label) in [
+                if (hasHandbook) ('/handbook', PaperArt.handbook, l10n.handbookTitle),
+                ('/trips', PaperArt.trip, l10n.navTrips),
+                ('/expenses', PaperArt.receipt, l10n.navExpenses),
+                ('/parking', PaperArt.parking, l10n.navParking),
+                ('/messages', PaperArt.megaphone, l10n.navMessages),
+                ('/payments', PaperArt.wallet, l10n.navPayments),
+                ('/bookings', PaperArt.calendar, l10n.navBookings),
+                ('/settings', PaperArt.settings, l10n.settings),
+              ])
                 PopupMenuItem(
-                  value: '/handbook',
+                  value: path,
                   child: ListTile(
-                    leading: const Icon(PaperIcons.bookOpen),
-                    title: Text(l10n.handbookTitle),
+                    leading: icon.image(32),
+                    title: Text(label),
                     contentPadding: EdgeInsets.zero,
                   ),
                 ),
-              PopupMenuItem(
-                value: '/trips',
-                child: ListTile(
-                  leading: PaperArt.trip.image(32),
-                  title: Text(l10n.navTrips),
-                  contentPadding: EdgeInsets.zero,
-                ),
-              ),
-              PopupMenuItem(
-                value: '/expenses',
-                child: ListTile(
-                  leading: PaperArt.receipt.image(32),
-                  title: Text(l10n.navExpenses),
-                  contentPadding: EdgeInsets.zero,
-                ),
-              ),
-              PopupMenuItem(
-                value: '/parking',
-                child: ListTile(
-                  leading: PaperArt.parking.image(32),
-                  title: Text(l10n.navParking),
-                  contentPadding: EdgeInsets.zero,
-                ),
-              ),
-              PopupMenuItem(
-                value: '/messages',
-                child: ListTile(
-                  leading: PaperArt.megaphone.image(32),
-                  title: Text(l10n.navMessages),
-                  contentPadding: EdgeInsets.zero,
-                ),
-              ),
-              PopupMenuItem(
-                value: '/payments',
-                child: ListTile(
-                  leading: PaperArt.wallet.image(32),
-                  title: Text(l10n.navPayments),
-                  contentPadding: EdgeInsets.zero,
-                ),
-              ),
-              PopupMenuItem(
-                value: '/bookings',
-                child: ListTile(
-                  leading: PaperArt.calendar.image(32),
-                  title: Text(l10n.navBookings),
-                  contentPadding: EdgeInsets.zero,
-                ),
-              ),
             ],
           ),
         ],
@@ -167,7 +134,7 @@ class _QuickActionsScreenState extends ConsumerState<QuickActionsScreen> {
       if (hasHandbook)
         _QuickActionCard(
           label: l10n.handbookTitle,
-          icon: PaperArt.pigeonGlasses,
+          icon: PaperArt.handbook,
           onPressed: () => context.go('/handbook'),
         ),
       _QuickActionCard(

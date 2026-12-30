@@ -1,6 +1,5 @@
-- Enjoy the Paper theme from the web app, with new illustrations, fonts, and a matching dark mode.
-- Read the car handbook and view its photos when your group has added one.
-- Scroll the sign-in screen on smaller displays.
-- The app now waits for sign-in before requesting the list of cars.
-- Removed the unused odometer photo feature and camera permission.
-- Updated app dependencies.
+- Open Settings from the Quick Actions menu and look for the new illustrated shortcuts.
+- See your car’s photo or avatar on supported servers.
+- See unavailable days in the booking calendar and tap a date to read the reason when your server provides blackout details.
+- Enjoy the new tuk-tuk launcher icon and Berlin splash screen.
+- Improved parking map loading and OpenStreetMap attribution.

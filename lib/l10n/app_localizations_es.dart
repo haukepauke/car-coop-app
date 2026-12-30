@@ -184,6 +184,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bookingSelectUser => 'Seleccionar usuario';
 
   @override
+  String get carUnavailable => 'Coche no disponible';
+
+  @override
   String get bookingsCalendar => 'Calendario';
 
   @override

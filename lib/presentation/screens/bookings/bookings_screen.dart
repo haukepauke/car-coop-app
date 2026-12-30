@@ -4,9 +4,11 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
+import '../../../core/extensions/exception_extensions.dart';
 import '../../../core/theme/paper_icons.dart';
 import '../../../data/api/booking_api.dart';
 import '../../../data/models/booking.dart';
+import '../../../data/models/car_blackout.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/booking_provider.dart';
 import '../../../providers/car_provider.dart';
@@ -72,6 +74,7 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen>
                   children: [
                     _CalendarTab(
                       bookings: bookings,
+                      carId: carId,
                       focusedDay: _focusedDay,
                       selectedDay: _selectedDay,
                       onDaySelected: (selected, focused) {
@@ -97,15 +100,17 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen>
   }
 }
 
-class _CalendarTab extends StatelessWidget {
+class _CalendarTab extends ConsumerWidget {
   const _CalendarTab({
     required this.bookings,
+    required this.carId,
     required this.focusedDay,
     required this.selectedDay,
     required this.onDaySelected,
   });
 
   final List<Booking> bookings;
+  final int carId;
   final DateTime focusedDay;
   final DateTime? selectedDay;
   final void Function(DateTime, DateTime) onDaySelected;
@@ -117,7 +122,10 @@ class _CalendarTab extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final availability = ref.watch(carBlackoutsProvider(carId));
+    final blackouts = availability.value ?? const <CarBlackout>[];
+    final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toString();
 
     final colors = Theme.of(context).colorScheme;
@@ -147,6 +155,23 @@ class _CalendarTab extends StatelessWidget {
               locale: locale,
               selectedDayPredicate: (day) => isSameDay(selectedDay, day),
               eventLoader: _eventsForDay,
+              calendarBuilders: CalendarBuilders<Booking>(
+                rangeHighlightBuilder: (context, day, _) {
+                  if (!blackouts.any((period) => period.contains(day))) {
+                    return null;
+                  }
+                  return Container(
+                    color: colors.surfaceContainerHighest,
+                    alignment: AlignmentDirectional.topEnd,
+                    child: Icon(
+                      PaperIcons.lock,
+                      size: 12,
+                      color: colors.onSurfaceVariant,
+                      semanticLabel: l10n.carUnavailable,
+                    ),
+                  );
+                },
+              ),
               onDaySelected: onDaySelected,
               calendarStyle: CalendarStyle(
                 todayDecoration: BoxDecoration(
@@ -169,8 +194,26 @@ class _CalendarTab extends StatelessWidget {
             ),
           ),
         ),
+        if (availability.isLoading) const LinearProgressIndicator(),
+        if (availability.hasError)
+          ListTile(
+            title: Text(availability.error!.toLocalizedMessage(context)),
+            trailing: TextButton(
+              onPressed: () => ref.invalidate(carBlackoutsProvider(carId)),
+              child: Text(l10n.retry),
+            ),
+          ),
         if (selectedDay != null) ...[
           const Divider(),
+          for (final period in blackouts.where((p) => p.contains(selectedDay!)))
+            Card(
+              color: colors.surfaceContainerHighest,
+              child: ListTile(
+                leading: const Icon(PaperIcons.lock),
+                title: Text(l10n.carUnavailable),
+                subtitle: period.reason == null ? null : Text(period.reason!),
+              ),
+            ),
           ..._eventsForDay(selectedDay!).map((b) {
             return Card(
               margin: const EdgeInsets.fromLTRB(12, 4, 16, 8),

@@ -94,6 +94,7 @@ void main() {
           tripsProvider(
             1,
           ).overrideWith((_) async => const ApiCollection<Trip>(members: [], totalItems: 0)),
+          carBlackoutsProvider(1).overrideWith((_) async => const []),
           bookingsProvider(
             1,
           ).overrideWith((_) async => const ApiCollection<Booking>(members: [], totalItems: 0)),
@@ -111,16 +112,38 @@ void main() {
       expect(theme.scaffoldBackgroundColor, dark ? AppTheme.ink : AppTheme.paper);
       expect(theme.textTheme.headlineSmall!.fontFamily, 'Fraunces');
       expect(theme.textTheme.bodyMedium!.fontFamily, 'OpenSans');
-      expect(find.byIcon(PaperIcons.bars), findsOneWidget);
+      final menu = find.image(const AssetImage('assets/paper/menu.png'));
+      final quickActions = find.image(const AssetImage('assets/paper/quick-actions.png'));
+      expect(menu, findsOneWidget);
       final router = container.read(appRouterProvider);
+      final settings = find.image(const AssetImage('assets/paper/settings.png'));
+      final handbook = find.image(const AssetImage('assets/paper/handbook.png'));
+      await tester.tap(menu);
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(of: find.byType(PopupMenuItem<String>), matching: handbook),
+        findsOneWidget,
+      );
+      await tester.tap(settings);
+      await tester.pumpAndSettle();
+      expect(router.state.uri.path, '/settings');
+      expect(quickActions, findsOneWidget);
+      await tester.tap(find.byIcon(PaperIcons.arrowLeft));
+      await tester.pumpAndSettle();
+      expect(menu, findsOneWidget);
       router.go('/trips');
       await tester.pumpAndSettle();
       expect(camper, findsOneWidget);
+      expect(settings, findsOneWidget);
+      expect(handbook, findsOneWidget);
       expect(find.byType(NavigationDestination), findsNWidgets(6));
       await tester.tap(find.byType(NavigationDestination).last);
       await tester.pumpAndSettle();
       expect(find.byIcon(PaperIcons.chevronLeft), findsOneWidget);
       expect(camper, findsOneWidget);
+      await tester.tap(quickActions);
+      await tester.pumpAndSettle();
+      expect(menu, findsOneWidget);
       router.go('/settings');
       await tester.pumpAndSettle();
       expect(camper, findsOneWidget);

@@ -181,6 +181,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get bookingSelectUser => 'Selecteer een gebruiker';
 
   @override
+  String get carUnavailable => 'Auto niet beschikbaar';
+
+  @override
   String get bookingsCalendar => 'Kalender';
 
   @override

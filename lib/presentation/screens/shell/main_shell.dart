@@ -78,22 +78,22 @@ class MainShell extends ConsumerWidget {
         ),
         actions: [
           IconButton(
-            icon: Icon(
-              PaperIcons.bolt,
-              color: quickActionsEnabled ? null : Theme.of(context).colorScheme.onSurfaceVariant,
+            icon: Opacity(
+              opacity: quickActionsEnabled ? 1 : .65,
+              child: PaperArt.quickActions.image(32),
             ),
             tooltip: l10n.quickActionsTitle,
             onPressed: () => context.go('/quick-actions'),
           ),
           if (hasHandbook)
             IconButton(
-              icon: const Icon(PaperIcons.bookOpen),
+              icon: PaperArt.handbook.image(32),
               tooltip: l10n.handbookTitle,
               onPressed: () => context.go('/handbook'),
             ),
           IconButton(
             tooltip: l10n.settings,
-            icon: const Icon(PaperIcons.gear),
+            icon: PaperArt.settings.image(32),
             onPressed: () => context.push('/settings'),
           ),
         ],

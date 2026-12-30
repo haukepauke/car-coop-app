@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'car_blackout.dart';
 import 'user_ref.dart';
 
 part 'car.g.dart';
@@ -16,6 +17,7 @@ class Car {
     this.profilePicturePath,
     this.avatar,
     this.members = const [],
+    this.calendarBlackouts = const [],
   });
 
   final int id;
@@ -30,6 +32,8 @@ class Car {
   final String? profilePicturePath;
   final String? avatar;
   final List<UserRef> members;
+  @JsonKey(includeToJson: false)
+  final List<CarBlackout> calendarBlackouts;
 
   factory Car.fromJson(Map<String, dynamic> json) => _$CarFromJson(json);
   Map<String, dynamic> toJson() => _$CarToJson(this);

@@ -12,11 +12,13 @@ import 'presentation/widgets/paper_splash.dart';
 import 'providers/locale_provider.dart';
 import 'providers/settings_provider.dart';
 
-void main(List<String> args) async {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(() async* {
     for (final family in ['OpenSans', 'Fraunces', 'FontAwesome']) {
-      final license = await rootBundle.loadString('assets/fonts/$family-OFL.txt');
+      final license = await rootBundle.loadString(
+        'assets/fonts/$family-OFL.txt',
+      );
       yield LicenseEntryWithLineBreaks([family], license);
     }
   });
@@ -25,15 +27,18 @@ void main(List<String> args) async {
   runApp(
     ProviderScope(
       overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
-      child: CarCoopApp(launch: LaunchArt.values.asNameMap()[args.firstOrNull]),
+      child: CarCoopApp(
+        expandSplash:
+            !kIsWeb && defaultTargetPlatform == TargetPlatform.android,
+      ),
     ),
   );
 }
 
 class CarCoopApp extends ConsumerWidget {
-  const CarCoopApp({super.key, this.launch});
+  const CarCoopApp({super.key, this.expandSplash = false});
 
-  final LaunchArt? launch;
+  final bool expandSplash;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -54,7 +59,8 @@ class CarCoopApp extends ConsumerWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      builder: (context, child) => PaperLaunch(launch: launch, child: child!),
+      builder: (context, child) =>
+          PaperLaunch(expand: expandSplash, child: child!),
       routerConfig: router,
     );
   }

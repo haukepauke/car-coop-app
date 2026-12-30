@@ -448,6 +448,12 @@ abstract class AppLocalizations {
   /// **'Select a user'**
   String get bookingSelectUser;
 
+  /// No description provided for @carUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Car unavailable'**
+  String get carUnavailable;
+
   /// No description provided for @bookingsCalendar.
   ///
   /// In en, this message translates to:

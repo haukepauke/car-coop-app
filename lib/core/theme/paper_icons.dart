@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
-/// Original illustrations from the web application's Paper theme.
+/// Illustrations for the Car Coop Paper theme.
 enum PaperArt {
+  quickActions('quick-actions'),
+  menu('menu'),
+  settings('settings'),
+  handbook('handbook'),
   trip('trip'),
   receipt('receipt'),
   parking('parking'),
@@ -34,9 +38,6 @@ abstract final class PaperIcons {
   static const arrowLeft = IconData(0xf060, fontFamily: 'FontAwesomeSolid');
   static const arrowRight = IconData(0xf061, fontFamily: 'FontAwesomeSolid');
   static const arrowUpRightFromSquare = IconData(0xf08e, fontFamily: 'FontAwesomeSolid');
-  static const bars = IconData(0xf0c9, fontFamily: 'FontAwesomeSolid');
-  static const bolt = IconData(0xf0e7, fontFamily: 'FontAwesomeSolid');
-  static const bookOpen = IconData(0xf518, fontFamily: 'FontAwesomeSolid');
   static const calendarDay = IconData(0xf783, fontFamily: 'FontAwesomeSolid');
   static const calendarDays = IconData(0xf073, fontFamily: 'FontAwesomeSolid');
   static const car = IconData(0xf1b9, fontFamily: 'FontAwesomeSolid');
@@ -51,7 +52,6 @@ abstract final class PaperIcons {
   static const eye = IconData(0xf06e, fontFamily: 'FontAwesomeSolid');
   static const eyeSlash = IconData(0xf070, fontFamily: 'FontAwesomeSolid');
   static const fileCircleXmark = IconData(0xe5a1, fontFamily: 'FontAwesomeSolid');
-  static const gear = IconData(0xf013, fontFamily: 'FontAwesomeSolid');
   static const globe = IconData(0xf0ac, fontFamily: 'FontAwesomeSolid');
   static const images = IconData(0xf302, fontFamily: 'FontAwesomeSolid');
   static const link = IconData(0xf0c1, fontFamily: 'FontAwesomeSolid');

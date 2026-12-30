@@ -1,0 +1,6 @@
+- Enjoy the Paper theme from the web app, with new illustrations, fonts, and a matching dark mode.
+- Read the car handbook and view its photos when your group has added one.
+- Scroll the sign-in screen on smaller displays.
+- The app now waits for sign-in before requesting the list of cars.
+- Removed the unused odometer photo feature and camera permission.
+- Updated app dependencies.

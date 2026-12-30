@@ -183,6 +183,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bookingSelectUser => 'Sélectionner un utilisateur';
 
   @override
+  String get carUnavailable => 'Voiture indisponible';
+
+  @override
   String get bookingsCalendar => 'Calendrier';
 
   @override

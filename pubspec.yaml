@@ -1,7 +1,7 @@
 name: car_coop_app
 description: Car cooperative management app
 publish_to: "none"
-version: 1.0.6+7
+version: 1.0.7+8
 
 environment:
   sdk: ^3.11.0

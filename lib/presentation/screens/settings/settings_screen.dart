@@ -100,7 +100,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
           const Divider(),
           SwitchListTile(
-            secondary: const Icon(PaperIcons.bolt),
+            secondary: PaperArt.quickActions.image(32),
             title: Text(l10n.settingsQuickActions),
             value: quickActionsEnabled,
             onChanged: (value) => saveQuickActionsEnabled(ref, value),

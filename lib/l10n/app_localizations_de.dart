@@ -182,6 +182,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bookingSelectUser => 'Benutzer auswählen';
 
   @override
+  String get carUnavailable => 'Auto nicht verfügbar';
+
+  @override
   String get bookingsCalendar => 'Kalender';
 
   @override
